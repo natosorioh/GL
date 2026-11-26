@@ -1,0 +1,1034 @@
+<!doctype html>
+<html lang="es-CO">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f5f8f3">
+<meta name="description" content="Un laboratorio de ciencias para clasificar alimentos y comparar rasgos en tres árboles familiares.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='11' fill='%23265348'/%3E%3Cpath d='M18 8h6m-5 0v9l-7 11q-1 3 3 3h13q3 0 2-3l-8-12V8M16 23h11' fill='none' stroke='white' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
+<title>Mi laboratorio · Guadalupe</title>
+<style>
+:root{
+  color-scheme:light;
+  --paper:#f6f8f3;--white:#fff;--ink:#203e35;--text:#2c433a;--sub:#4d6056;
+  --forest:#255849;--line:#cdd9cf;--mint:#e7f2e8;--blue:#e5eef6;--butter:#fff5d7;
+  --success:#17603e;--success-bg:#e7f5e9;--error:#932f33;--error-bg:#fff1ee;
+  --focus:#17558b;--radius:20px;
+  font-family:"DM Sans","Atkinson Hyperlegible Next","Segoe UI",system-ui,sans-serif;
+  font-size:100%;font-synthesis:none;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--text);line-height:1.46}
+button,textarea{font:inherit;color:inherit}
+button{cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:disabled{cursor:default}
+button:focus-visible,textarea:focus-visible,a:focus-visible,summary:focus-visible,[tabindex="-1"]:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+[hidden]{display:none!important}
+h1,h2,h3,h4,p,figure,ol{margin:0}
+h1,h2,h3,h4{color:var(--ink)}
+.icon{width:1.35em;height:1.35em;display:inline-block;flex:none;vertical-align:middle;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.symbols{position:absolute;width:0;height:0;overflow:hidden;pointer-events:none}
+.visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+.skip{position:fixed;top:6px;left:8px;z-index:5;padding:12px 20px;background:#fff;border:2px solid var(--focus);border-radius:8px;transform:translateY(-160%)}
+.skip:focus{transform:none}
+.shell{width:min(1200px,calc(100% - clamp(36px,8vw,112px)));margin-inline:auto}
+.topbar{background:#fff;border-bottom:1px solid #dbe3db}
+.topbar .shell{min-height:64px;padding-block:12px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.brand,.student{display:flex;align-items:center;gap:10px}
+.brand{font-size:1.22rem;letter-spacing:-.045em;font-weight:760;color:#29463a}
+.brand-mark{width:37px;height:37px;flex:none;border-radius:11px;display:grid;place-items:center;background:var(--forest);color:#fff}
+.brand-mark .icon{width:26px;height:26px}
+.brand-info{display:flex;align-items:center;flex-wrap:wrap;gap:5px 22px;min-width:0}
+.brand-group{display:grid;gap:2px;line-height:1.35}
+.brand-course{border-inline-start:1px solid var(--line);padding-inline-start:22px}
+.brand-course strong{font-size:1.06rem;letter-spacing:-.02em}
+.brand-detail{font-size:1rem;font-weight:500;letter-spacing:normal;color:var(--sub)}
+.student{font-size:1rem;font-weight:650;color:#324e41}
+.avatar{width:33px;height:33px;border:1px solid #d9c78f;border-radius:50%;background:#fbefd0;display:grid;place-items:center;color:#615321;font-size:.98rem;font-weight:750}
+main{padding:22px 0 36px}
+.hero{position:relative;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:135px;padding:22px 32px;overflow:hidden;border:1px solid #c8dcca;border-radius:22px;background:#e5f0e4}
+.hero-copy{position:relative;z-index:1}
+h1{font-size:clamp(2.1rem,3.8vw,3rem);line-height:1.08;font-weight:760;letter-spacing:-.055em}
+.hero p{margin-top:9px;font-size:1.1rem;color:#3c594b}
+.hero-art{align-self:flex-end;display:block;flex:0 1 340px;max-width:34%;height:138px;margin:-21px 4px -22px 0;overflow:visible}
+.hero-vial{display:none}
+.station-nav{margin:18px 0}
+.tablist{display:inline-flex;gap:4px;max-width:100%;padding:4px;border:1px solid #d3ded4;border-radius:15px;background:#eaf0e9}
+.tab{min-height:46px;display:flex;align-items:center;justify-content:center;gap:9px;flex:1 1 0;padding:8px 22px;border:1px solid transparent;border-radius:11px;color:#4c6357;background:transparent;font-weight:650;font-size:1.08rem;white-space:nowrap}
+.tab[aria-selected="true"]{color:#fff;background:var(--forest);border-color:#234f41;box-shadow:0 1px 2px #22443216}
+.tab:not([aria-selected="true"]):hover{background:#f9fbf7}
+.tab .icon{width:21px;height:21px}
+.tab .nav-done{width:16px;height:16px}
+.work-grid{display:grid;grid-template-columns:minmax(245px,.36fr) minmax(0,1fr);grid-template-areas:"guide work" "notes work" ". work";grid-template-rows:min-content min-content 1fr;gap:18px 22px;align-items:start}
+.panel,.side-panel{border:1px solid var(--line);border-radius:var(--radius);background:var(--white);min-width:0}
+.side-panel{overflow:hidden}
+#guide{grid-area:guide}
+#notes{grid-area:notes;padding:18px 20px;background:#fff9e8;border-color:#e3d6b3}
+.panel{grid-area:work;padding:22px 24px 24px;box-shadow:0 3px 9px #26473706}
+.side-title,.work-title,.note-label,.label-row,.micro-heading,.feedback-title,.guided-cue{display:flex;align-items:center;gap:9px}
+.side-title{padding:15px 19px;border-bottom:1px solid #cbdccc;background:#e9f2e7}
+.side-title .icon{width:24px;height:24px;color:#365e49}
+.side-title h2,.note-label h2{font-size:1.22rem;letter-spacing:-.035em}
+.steps{list-style:none;padding:5px 17px}
+.step{display:grid;grid-template-columns:42px minmax(0,1fr);gap:12px;align-items:center;padding:12px 0}
+.step+.step{border-top:1px solid #e6ece5}
+.step-picto{width:42px;height:42px;display:grid;place-items:center;border-radius:13px;background:#edf3eb;color:#406447}
+.step:nth-child(2) .step-picto{background:#e8f0f7;color:#3f6178}
+.step:nth-child(3) .step-picto{background:#faf0d5;color:#726033}
+.step-picto .icon{width:24px;height:24px}
+.step-number{display:block;font-size:.88rem;color:var(--sub);font-weight:560;line-height:1.25}
+.step p{margin-top:3px;font-size:1.055rem;font-weight:650;line-height:1.32}
+.note-heading{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.note-label .icon{color:#806128;width:22px;height:22px}
+.optional{color:#6b5c35;font-size:.9rem}
+.note-paper{display:block;width:100%;min-height:130px;resize:vertical;border:1px solid #d9cda7;border-radius:12px;padding:10px 12px;margin-top:14px;font-size:1.065rem;line-height:32px;color:#3b3f2d;background-color:#fffdf4;background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 31px,#e7dfc6 31px,#e7dfc6 32px);background-position:0 4px;caret-color:var(--forest)}
+.note-paper::placeholder{color:#6b674f;opacity:1}
+.storage-note{margin-top:8px;font-size:.95rem;color:#614b2e}
+.work-head{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:18px}
+.work-title{gap:12px}
+.work-symbol{display:grid;place-items:center;width:45px;height:45px;border:1px solid #d1e3d2;border-radius:14px;background:#e9f4e9;color:#40654f;flex:none}
+.work-symbol .icon{width:26px;height:26px}
+#panel-family .work-symbol{background:#e7eff7;border-color:#d0deeb;color:#42667b}
+.work-title h2{font-size:clamp(1.5rem,2.25vw,1.9rem);letter-spacing:-.05em;line-height:1.15;font-weight:730}
+.progress-box{display:grid;gap:5px;min-width:105px;max-width:155px;font-size:.91rem;font-weight:600;color:var(--sub);flex:none}
+.progress-box span{text-align:right}
+progress{width:100%;height:6px;display:block;appearance:none;overflow:hidden;border:0;border-radius:6px;background:#e3eae3;color:#58866a}
+progress::-webkit-progress-bar{background:#e3eae3;border-radius:6px}
+progress::-webkit-progress-value{background:#58866a;border-radius:6px}
+progress::-moz-progress-bar{background:#58866a;border-radius:6px}
+.micro-heading{font-size:1.05rem;color:var(--text);font-weight:700;letter-spacing:-.018em}
+.micro-heading .icon{width:19px;height:19px;color:#516b59}
+.food-tray{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:10px 0 14px}
+.food-card{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:120px;padding:8px 7px 9px;border-radius:15px;border:1.5px solid var(--card-line,#dacaab);background:var(--card-bg,#fcf4df);color:#304638;font-weight:680;font-size:1.1rem;line-height:1.24}
+.food-card[draggable="true"]{cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
+.food-art{pointer-events:none}
+.drag-preview{position:fixed;z-index:4;width:75px;height:55px;pointer-events:none;transform:translate(-50%,-72%);border-radius:12px;border:1px solid #8aa995;background:#f6faed;box-shadow:0 2px 6px #334a3922}
+.drag-preview .food-art{width:100%;height:100%}
+.food-card[draggable="true"]:active{cursor:grabbing}
+.food-card:not(:disabled):hover,.food-card:not(:disabled):focus-visible{border-color:var(--forest);box-shadow:inset 0 0 0 1px var(--forest)}
+.food-card.in-use{border-color:var(--forest);box-shadow:inset 0 0 0 1px var(--forest)}
+.food-card.finished{border-color:#70a582}
+.food-card .corner{position:absolute;right:8px;top:8px;width:16px;height:16px;display:grid;place-items:center;color:#657464}
+.corner .icon{width:15px;height:15px}
+.food-card.in-use .corner,.food-card.finished .corner{color:var(--success)}
+.food-card:disabled:not(.in-use):not(.finished) .corner{visibility:hidden}
+.food-card .food-art{width:112px;max-width:90%;height:74px}
+.food-art{display:block;flex:none}
+.landing{min-height:100px;display:flex;justify-content:center;align-items:center;gap:14px;padding:12px 16px;margin-bottom:16px;border:2px dashed #95af9a;border-radius:15px;background-color:#f2f7ee;background-image:radial-gradient(#c5d6c8 .7px,transparent .85px);background-size:12px 12px}
+.landing.is-over{border-color:#246346;background-color:#e0efda;box-shadow:inset 0 0 0 2px #799e7e}
+.landing.occupied{justify-content:flex-start;background-image:none;border-style:solid;border-width:1.5px;border-color:#b9cfba}
+.drop-art{width:74px;height:61px;flex:none}
+.landing .food-art{width:90px;height:65px}
+.landing strong,.landing h3{display:block;color:var(--ink);line-height:1.3;font-size:1.2rem;letter-spacing:-.025em}
+.landing p{font-size:1rem;margin-top:3px;color:#465e4e}
+.landing .target-name{display:flex;align-items:center;gap:6px;font-size:.91rem;font-weight:640;color:#43634d;margin:0 0 3px}
+.target-name .icon{width:17px;height:17px}
+.label-row{justify-content:space-between;flex-wrap:wrap;gap:7px 10px}
+.food-question{display:flex;align-items:flex-start;gap:8px;margin-top:9px;color:var(--ink);font-size:1.2rem;font-weight:680;line-height:1.35}
+.food-question .icon{width:20px;height:20px;flex:none;margin-top:.16em;color:var(--forest)}
+.attempts{display:inline-flex;align-items:center;gap:7px;color:#4e6254;font-size:.93rem;font-weight:580;white-space:nowrap}
+.attempt-dots{display:inline-flex;gap:3px}
+.attempt-dots i{display:block;width:7px;height:7px;border-radius:50%;background:#668a71}
+.attempt-dots i.spent{background:transparent;box-shadow:inset 0 0 0 1px #8b9b90}
+.answers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:9px}
+.answer{display:flex;align-items:center;justify-content:center;gap:7px;text-align:center;min-width:0;min-height:57px;padding:8px 5px;border:1.5px solid #b9c9bf;border-radius:12px;background:#fff;color:#2f473a;font-weight:650;line-height:1.22;font-size:1.02rem}
+.answer .beaker{width:26px;height:30px;flex:none;overflow:visible}
+.answer.is-right .liquid{transform:translateY(-3px)}
+.answer:not(:disabled):hover{border-color:var(--forest);background:#f0f6ee}
+.answer:disabled:not(.is-right):not(.is-wrong):not(.is-guide){background:#f6f8f5;border-color:#cfd9d0;color:#4a5c50}
+.answer.is-wrong,.answer.is-wrong:not(:disabled):hover{background:var(--error-bg);color:var(--error);border-color:var(--error);box-shadow:inset 0 0 0 1px var(--error)}
+.answer.is-right,.answer.is-right:not(:disabled):hover,.answer.is-guide,.answer.is-guide:not(:disabled):hover{border-color:var(--success);box-shadow:inset 0 0 0 1.5px var(--success);background:var(--success-bg);color:var(--success)}
+.answer .choice-text{display:block}
+.food-answers .answer{flex-direction:column;justify-content:flex-start;gap:5px;padding:10px;line-height:1.3;font-size:1.06rem}
+.food-answers .molecule-name{display:block;margin-top:2px;font-size:1rem;font-weight:500}
+.choice-cue{display:block;font-size:.82rem;font-weight:620;margin-top:3px}
+.choice-cue .icon{height:15px;width:15px;margin-right:3px}
+.feedback{display:flex;align-items:center;justify-content:space-between;gap:14px;border:1px solid;border-left-width:4px;border-radius:12px;padding:12px 14px;margin-top:13px}
+.feedback.good{color:var(--success);border-color:#639d78;background:var(--success-bg)}
+.feedback.retry{color:var(--error);border-color:#c57c78;background:var(--error-bg)}
+.feedback-title{color:inherit;font-weight:750;font-size:1.12rem}
+.feedback-title .icon{width:21px;height:21px}
+.feedback p{margin-top:3px;font-size:1rem;line-height:1.42}
+.primary,.secondary{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:47px;padding:10px 17px;border-radius:11px;font-size:1rem;font-weight:660}
+.primary{background:var(--forest);border:1px solid var(--forest);color:white}
+.primary:hover{background:#194836}
+.secondary{border:1.5px solid #a4b7aa;background:white;color:var(--forest)}
+.secondary:hover{background:#eef4ed}
+.feedback .primary{flex:none}
+.tree{background:#f0f5f9;border:1px solid #c9d8e1;border-radius:15px;padding:12px 15px;margin-bottom:16px}
+.tree figcaption{font-weight:680;font-size:1.1rem;color:#395463;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.tree figcaption .icon{width:20px;height:20px}
+.tree-chart{max-width:630px;margin:auto}
+.parents,.siblings{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.person{display:flex;align-items:center;gap:8px;min-width:0;border:1px solid #c6d5dd;border-radius:13px;background:#fff;padding:7px 8px}
+.portrait{display:block;width:78px;max-width:37%;height:85px;flex:none}
+.person-text{min-width:0}
+.person strong{display:block;font-size:1.05rem;line-height:1.2;color:#283f42}
+.kin{font-size:.91rem;font-weight:550;color:#53616a}
+.traits{font-size:1rem;color:#42515a;line-height:1.36;margin-top:4px}
+.traits span{display:block}
+.branches{height:23px;position:relative}
+.branches::before{content:"";position:absolute;left:calc(25% - 4.5px);right:calc(25% - 4.5px);height:10px;border:2px solid #7791a1;border-top:0;border-radius:0 0 5px 5px}
+.branches::after{content:"";position:absolute;left:calc(50% - 1px);top:11px;bottom:0;border-left:2px solid #7791a1}
+.sibling-fork{height:16px;transform:scaleY(-1)}
+.child{max-width:calc((100% - 18px)/2);margin:auto}
+.generations{display:grid;grid-template-columns:minmax(0,1fr) 18px minmax(0,1fr) 18px minmax(0,1fr);align-items:stretch}
+.generations .person{flex-direction:column;text-align:center;gap:3px;padding:6px 4px}
+.generations .portrait{max-width:100%;height:79px;width:74px}
+.gen-link{align-self:center;height:2px;background:#7791a1}
+.tree-key{display:flex;align-items:center;justify-content:center;gap:7px;margin:9px 0 0;font-size:.92rem;color:#465b66}
+.tree-key .icon{width:16px;height:16px}
+.family-question{display:flex;align-items:baseline;gap:8px;font-size:1.2rem;letter-spacing:-.025em;line-height:1.35}
+.family-question .icon{width:19px;height:19px;align-self:center;color:#456075}
+.family-task .attempts{margin-top:7px}
+.family-answers{grid-template-columns:repeat(3,minmax(0,1fr))}
+.family-answers .icon{width:21px;height:21px}
+.summary{text-align:center;padding:10px 0 4px}
+.summary-marker{width:64px;height:64px;border-radius:20px;background:#e7f3e5;color:var(--success);display:grid;place-items:center;margin:0 auto 12px}
+.summary-marker .icon{width:36px;height:36px}
+.summary h3{font-size:1.6rem;letter-spacing:-.035em}
+.summary>p{margin:6px 0 15px}
+.summary-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:15px 0}
+.record{border:1px solid var(--line);border-radius:12px;background:#f8faf7;text-align:left;margin-top:14px;overflow:hidden}
+.record summary{cursor:pointer;padding:12px 16px;font-weight:650;min-height:47px}
+.record ul{list-style:none;padding:0 15px;margin:0 0 8px}
+.record li{display:flex;align-items:baseline;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding:8px 0}
+.record li span:last-child{font-size:.92rem;color:var(--sub);text-align:right}
+dialog{width:min(425px,calc(100% - 30px));max-height:85vh;overflow:auto;border:1px solid var(--line);border-radius:18px;padding:24px;color:var(--text);background:white}
+dialog::backdrop{background:rgba(29,48,40,.35)}
+dialog h2{font-size:1.4rem;line-height:1.3}
+dialog p{margin-top:10px}
+dialog .dialog-actions{display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap;margin-top:20px}
+noscript{display:block;margin:1rem auto;padding:1rem;background:#fff1dc;border:1px solid #bba87d;border-radius:12px}
+@media(min-width:1400px){.hero{min-height:144px}.food-card{min-height:132px}.food-card .food-art{height:82px;width:127px}.landing{min-height:107px}.panel{padding:25px 27px}.step{padding:15px 0}}
+@media(max-width:1080px){.shell{width:calc(100% - 44px)}.panel{padding:19px}.work-grid{grid-template-columns:245px minmax(0,1fr);column-gap:16px}.answer{flex-direction:column;min-height:72px;gap:2px}.family-answers .answer{flex-direction:row;min-height:54px;gap:6px}.answers{gap:6px}.food-tray{gap:8px}}
+@media(max-width:830px){.shell{width:calc(100% - 32px)}.work-grid{grid-template-columns:218px minmax(0,1fr);column-gap:12px}.panel{padding:16px}.steps{padding:3px 12px}.step{gap:8px;grid-template-columns:35px minmax(0,1fr)}.step-picto{width:35px;height:38px}.side-title,#notes{padding:14px}.progress-box{min-width:85px;font-size:.86rem}.work-head{gap:8px}.work-title{gap:7px}.work-symbol{width:36px;height:36px}.work-symbol .icon{width:21px;height:21px}.answer{font-size:.98rem}.food-card{min-height:105px}.food-card .food-art{height:61px;width:91px}.parents,.siblings{gap:10px}.child{max-width:calc((100% - 10px)/2)}.branches::before{left:calc(25% - 2.5px);right:calc(25% - 2.5px)}.person{gap:4px;padding:6px}.portrait{width:49px;height:58px}}
+@media(max-width:720px){
+  .brand-info{flex-direction:column;align-items:flex-start}
+  .brand-course{border:0;padding:0}
+  .shell{width:calc(100% - 24px)}.topbar .shell{min-height:56px}.brand{font-size:1.08rem}.student{font-size:.98rem}
+  main{padding:12px 0 24px}.hero{padding:17px 18px;min-height:105px;border-radius:16px}.hero p{font-size:1rem;margin-top:6px}.hero-art{height:108px;max-width:30%;margin:-13px -5px -17px 0}
+  .station-nav{margin:12px 0}.tablist{width:100%}.tab{padding:7px 10px;min-height:44px}
+  .work-grid{grid-template-columns:minmax(0,1fr);grid-template-areas:"guide" "work" "notes";grid-template-rows:auto;gap:12px}
+  .side-title{padding:9px 14px}.side-title h2{font-size:1.12rem}.side-title .icon{width:21px;height:21px}
+  .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:9px 11px;gap:7px}.step{display:block;padding:0!important}.step+.step{border:0}.step-picto{float:left;margin:0 5px 1px 0;width:24px;height:24px;border-radius:7px}.step-picto .icon{width:16px;height:16px}.step-number{font-size:.88rem;line-height:24px}.step p{font-size:1rem;margin:3px 0 0;clear:both}
+  .panel{padding:17px}.work-title h2{font-size:1.5rem}.note-paper{min-height:112px}.food-card{min-height:105px}.food-card .food-art{width:98px;height:65px}
+  .feedback{flex-wrap:wrap}.feedback .primary{min-width:115px}.record li{flex-wrap:wrap;gap:2px 12px}.tree-chart{max-width:560px}
+}
+@media(max-width:480px){
+  .topbar .shell{flex-direction:column;align-items:flex-start}
+  .brand{align-items:flex-start}
+  .student{align-self:flex-end}
+  .hero{min-height:97px}.hero-copy{max-width:78%}.hero-art{position:absolute;right:-20px;bottom:0;width:130px;max-width:32%;height:90px;opacity:.94}.hero p{max-width:260px;font-size:.99rem}.brand-mark{width:33px;height:33px}.brand-mark .icon{width:23px;height:23px}.student{gap:6px}.avatar{width:29px;height:29px}
+  .panel{padding:13px}.work-head{margin-bottom:14px}.work-title h2{font-size:1.31rem}.work-symbol{width:32px;height:32px;border-radius:9px}.work-symbol .icon{width:20px;height:20px}.progress-box{min-width:78px;max-width:118px}
+  .food-tray{gap:6px;margin:8px 0 10px}.food-card{padding:9px 2px 6px;min-height:92px;border-radius:11px;font-size:1rem}.food-card .food-art{max-width:93%;height:55px}.food-card .corner{right:4px;top:4px;width:13px;height:13px}.corner .icon{width:12px;height:12px}
+  .landing{min-height:87px;padding:10px 8px;gap:8px;margin-bottom:12px}.drop-art{width:53px;height:47px}.landing .food-art{width:58px;height:48px}.landing strong,.landing h3,.family-question{font-size:1.08rem}.landing p{font-size:.96rem}
+  .answers{gap:7px}.answer{min-height:51px;flex-direction:row;font-size:1rem;padding:7px 4px;gap:5px}.answer .beaker{width:22px;height:25px}.family-answers{grid-template-columns:repeat(3,minmax(0,1fr))}.family-answers .answer{gap:3px}.family-answers .icon{width:16px;height:16px}
+  .tree{padding:9px}.person{flex-direction:column;text-align:center}.portrait{max-width:100%;width:58px;height:58px}.traits{font-size:.91rem;margin-top:3px}.generations{grid-template-columns:minmax(0,1fr) 8px minmax(0,1fr) 8px minmax(0,1fr)}.generations .portrait{width:53px;height:55px}.tree-key{font-size:.88rem}
+}
+@media(max-width:365px){.hero-art{display:none}.hero-copy{max-width:none}.shell{width:calc(100% - 16px)}.panel{padding:10px}.student{font-size:.9rem}.brand{gap:6px}.steps{gap:5px;padding-inline:8px}.step p{font-size:.98rem}.landing{gap:5px}.work-symbol{display:none}.traits{font-size:.88rem}}
+@media(max-width:600px),(min-width:721px) and (max-width:880px){
+  .food-answers{grid-template-columns:1fr}
+  .food-answers .answer{flex-direction:row;justify-content:flex-start;gap:12px;padding:9px 14px;min-height:56px;text-align:left}
+}
+@media(max-width:480px){
+  .steps{display:block;padding:3px 13px}.step{display:grid;grid-template-columns:28px minmax(0,1fr);gap:7px;min-height:36px;align-items:center}
+  .family-answers.pair-answers{grid-template-columns:1fr}
+  .pair-answers .answer{justify-content:flex-start;gap:10px;padding:9px 14px;min-height:46px}
+  .step+.step{border-top:1px solid #e6ece5}.step>div{display:grid;grid-template-columns:48px minmax(0,1fr);align-items:center;gap:4px}
+  .step-picto{float:none;margin:0}.step p{margin:0;clear:none}.traits{font-size:1rem}
+  .hero-art{display:none}.hero-vial{display:block;position:absolute;right:15px;top:50%;transform:translateY(-50%);width:57px;height:74px}
+  .hero-copy{max-width:calc(100% - 60px)}
+}
+@media(max-width:365px){
+  .tab{min-width:0;padding:7px 4px;gap:5px;font-size:1rem}.tab .icon{width:18px;height:18px}
+  .topbar .shell{gap:6px}.brand{font-size:1rem}.avatar{width:24px;height:24px}.student{gap:4px}
+  .hero-vial{display:none}.hero-copy{max-width:none}.progress-box{min-width:75px;max-width:85px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media(forced-colors:active){.tab[aria-selected="true"],.answer.is-right,.answer.is-guide,.answer.is-wrong{border:3px solid Highlight}.landing{border:2px dashed CanvasText}.branches::before,.branches::after{border-color:CanvasText}.gen-link{background:CanvasText}.attempt-dots i{border:1px solid CanvasText}}
+</style>
+</head>
+<body>
+<a class="skip" href="#station-tabs">Saltar a las estaciones</a>
+<svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true" focusable="false">
+<defs>
+<clipPath id="cavidad-vaso" clipPathUnits="userSpaceOnUse"><path d="M7.5 6h14v20.2q0 2.5-2.4 2.5H10q-2.5 0-2.5-2.5z"/></clipPath>
+<!-- Pictogramas compartidos. Cada control tiene también una etiqueta escrita. -->
+<symbol id="i-mark" viewBox="0 0 28 28"><path d="M3 8.5c4-1 7 .4 11 3 3.7-2.6 7.2-4 11-3v13c-3.8-.7-7.4.5-11 3-4-2.5-7.2-3.7-11-3zM14 12v12"/><path d="M12.8 8.7C11 4.5 14.6 2.6 19.2 2.4c-.5 4.7-2.6 7.1-6.4 6.3zm.7-.9 2.4-2.3"/></symbol>
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M2.8 5.5c3.1-.8 6.1.1 9.2 2.2 3.1-2.1 6.1-3 9.2-2.2v13c-3.1-.8-6.2.1-9.2 2.2-3.1-2.1-6.1-3-9.2-2.2zM12 7.8v12.3"/></symbol>
+<symbol id="i-apple" viewBox="0 0 24 24"><path d="M12 8.3c-2.4-2-6.5-2.2-8.1 1-2.2 4.4 1.3 11.3 4.6 11.3 1.6 0 2.3-.6 3.5-.6s2 .6 3.6.6c3.1 0 6.5-6.6 4.6-11.1-1.4-3.3-5.4-3.4-8.2-1.2zM12.1 8.1c-.4-2.5-.7-3.7-2.2-5.1m2.3 3.6c.9-3.4 3-4.2 5.7-4-.2 2.9-2.1 4.4-5.7 4z"/></symbol>
+<symbol id="i-tree" viewBox="0 0 24 24"><rect x="8.7" y="2.3" width="6.6" height="5.6" rx="1.2"/><rect x="2" y="16.2" width="6.7" height="5.3" rx="1.2"/><rect x="15.3" y="16.2" width="6.7" height="5.3" rx="1.2"/><path d="M12 8v4.1m-6.7 4v-4.2h13.4v4.2"/></symbol>
+<symbol id="i-flask" viewBox="0 0 24 24"><path d="M9 3h6m-5 .4v6.5l-6.3 9.6c-.5.9 0 1.7 1.1 1.7h14.4c1.1 0 1.6-.9 1.1-1.8L14 9.9V3.4M7.5 15h9"/><path d="M10 17.8h.1m3.1.8h.1"/></symbol>
+<symbol id="i-hand" viewBox="0 0 24 24"><path d="M8.4 12.5V5.4a1.6 1.6 0 0 1 3.2 0v5.3-2.1a1.5 1.5 0 0 1 3 0v2.5-1.4a1.4 1.4 0 0 1 2.8 0v2-1a1.4 1.4 0 0 1 2.8 0v4.4c0 4.1-2.3 6.3-5.8 6.3h-1.2c-2.1 0-3.2-.8-4.5-2.5l-4.2-5.5c-1.2-1.7.9-3.3 2.3-1.9l1.6 1.5zM4.6 6.7 3 6m4-3.4-.6-1.2"/></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.7-6.3 10-6.3 10 6.3 10 6.3-3.7 6.3-10 6.3S2 12 2 12z"/><circle cx="12" cy="12" r="2.8"/></symbol>
+<symbol id="i-pencil" viewBox="0 0 24 24"><path d="m3.2 20.8 4.8-.9L20.5 7.4a1.5 1.5 0 0 0 0-2.1l-1.8-1.8a1.5 1.5 0 0 0-2.1 0L4.1 16zM14.6 5.5l3.9 3.9M4.2 15.9 8 19.7"/></symbol>
+<symbol id="i-basket" viewBox="0 0 24 24"><path d="m4.1 10.2 1.6 8.2a2 2 0 0 0 2 1.5h8.7a2 2 0 0 0 2-1.5l1.6-8.2M7.5 8.3l3-5m6 5-3-5M9.3 13v3.2m5.4-3.2v3.2"/><rect x="2.2" y="8.4" width="19.6" height="2.9" rx="1.2"/></symbol>
+<symbol id="i-molecule" viewBox="0 0 24 24"><circle cx="6" cy="12" r="3"/><circle cx="17.9" cy="5.7" r="2.7"/><circle cx="17.9" cy="18.3" r="2.7"/><path d="m8.7 10.7 6.7-3.6m-6.7 6.2 6.7 3.6"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="m4.7 12.8 4.4 4.5L19.5 6.9"/></symbol>
+<symbol id="i-checkring" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.2"/><path d="m7.4 12.2 3 3.2 6.4-7"/></symbol>
+<symbol id="i-retry" viewBox="0 0 24 24"><path d="M3 4.8v5.3h5.3M3.6 10a8.4 8.4 0 1 1 .6 6.5"/></symbol>
+<symbol id="i-grip" viewBox="0 0 16 16"><g fill="currentColor" stroke="none"><circle cx="5" cy="3" r="1.2"/><circle cx="10.5" cy="3" r="1.2"/><circle cx="5" cy="8" r="1.2"/><circle cx="10.5" cy="8" r="1.2"/><circle cx="5" cy="13" r="1.2"/><circle cx="10.5" cy="13" r="1.2"/></g></symbol>
+<symbol id="i-person" viewBox="0 0 24 24"><circle cx="12" cy="7" r="3.4"/><path d="M4.6 20c.4-4.5 3.1-6.8 7.4-6.8s7 2.3 7.4 6.8z"/></symbol>
+<symbol id="i-people" viewBox="0 0 24 24"><circle cx="9" cy="7.6" r="3"/><path d="M2.8 19c.4-3.8 2.6-5.7 6.2-5.7s5.9 1.9 6.2 5.7zM15.6 4.9a2.8 2.8 0 0 1 0 5.5M17.5 13.4c2.3.8 3.6 2.6 3.8 5.6h-3.2"/></symbol>
+<symbol id="i-branch" viewBox="0 0 24 24"><circle cx="6" cy="5" r="2.1"/><circle cx="18" cy="7" r="2.1"/><circle cx="6" cy="19" r="2.1"/><path d="M6 7.1v9.7m.2-3c1.2-3.6 9.4.3 11.6-4.7"/></symbol>
+<symbol id="i-sprout" viewBox="0 0 24 24"><path d="M11 21v-8M11 16C4.7 16 2.7 12 3 8c5.2.1 8.2 2.5 8 8zM11 12c-.4-6.4 4-9.4 10-9-1.2 6.4-4.7 9.2-10 9z"/></symbol>
+<symbol id="i-tray" viewBox="0 0 24 24"><path d="M6.4 8.4h11.2L21 16v3H3v-3l3.4-7.6zM3.4 16h5.2l1.2 1.4h4.4l1.2-1.4h5.2"/></symbol>
+<!-- Ilustraciones de alimentos dibujadas para la actividad. -->
+<symbol id="a-rice" viewBox="0 0 144 92">
+ <ellipse cx="72" cy="82" rx="43" ry="4" fill="#dfd1b1"/>
+ <g stroke-linejoin="round" stroke-linecap="round" stroke-width="2.3">
+ <path d="M25 44c0-5 3-9 9-10 0-6 6-10 12-9 3-7 10-11 17-8 5-7 14-7 20-2 7-1 13 3 16 8 8-1 14 4 15 11 6 1 10 5 10 11l-49 12z" fill="#fffaf0" stroke="#a39373"/>
+ <g fill="none" stroke="#c6b594" stroke-width="1.8"><path d="m41 34 5-2m9-7 6 2m9-7 5 2m10-1 4 4m9 4 4 3m-48 2 5 1m8-5 5 3m9-4 5 1m11 8 4 2m-61 0 4-1m21 0 4 2m12-3 4 2"/></g>
+ <path d="M25 44q47 15 97 0c-4 20-17 31-35 35H60C42 75 29 64 25 44z" fill="#99c3c3" stroke="#3c5d5c"/>
+ <path d="M28 45q47 11 91 0" fill="none" stroke="#385e5b"/><path d="M34 51c5 13 16 20 29 23" fill="none" stroke="#d7e7d9" stroke-width="4"/><path d="M59 77h29l-2 4H62z" fill="#77a5a6" stroke="#3c5d5c"/>
+ </g>
+</symbol>
+<symbol id="a-avocado" viewBox="0 0 144 92">
+ <ellipse cx="72" cy="82" rx="44" ry="4" fill="#c8d7b7"/>
+ <g stroke-linecap="round" stroke-linejoin="round">
+ <path d="M33 69c-11-16 1-31 12-43 7-7 9-16 17-17 9-2 17 5 19 18 3 16 2 28-6 39-10 14-31 17-42 3z" fill="#71915e" stroke="#405a3c" stroke-width="2.4"/>
+ <path d="M37 58c-2-12 7-20 14-31m7-9 4-3" fill="none" stroke="#abc28b" stroke-width="3"/>
+ <path d="M54 66c-6-14 4-27 17-36 11-7 15-17 23-18 10-1 16 6 16 19 0 15 7 23 3 36-5 16-31 22-47 14-7-4-10-8-12-15z" fill="#658a4b" stroke="#385135" stroke-width="2.5"/>
+ <path d="M59 64c-4-12 5-22 15-30 12-9 15-18 22-18 8 0 10 7 10 18-.2 13 7 21 3 32-5 13-25 18-40 11-5-3-9-7-10-13z" fill="#dce593" stroke="#9db664" stroke-width="2"/>
+ <path d="M73 69c-8-6-7-17 1-25 8-7 17-7 23 0 7 9 4 20-3 25-6 5-15 5-21 0z" fill="#b57c49" stroke="#765337" stroke-width="2.1"/>
+ <path d="M75 54c.7-4 4-8 9-9" fill="none" stroke="#dfac77" stroke-width="3"/>
+ </g>
+</symbol>
+<symbol id="a-egg" viewBox="0 0 144 92">
+ <ellipse cx="72" cy="82" rx="42" ry="4" fill="#ddcdba"/>
+ <g stroke-linejoin="round" stroke-linecap="round">
+ <path d="M32 57c-4-18 6-43 16-48 13-7 30 16 33 35 3 17-5 30-21 33-13 3-24-5-28-20z" fill="#dca676" stroke="#86674e" stroke-width="2.4"/>
+ <path d="M38 43c2-12 6-20 12-24" fill="none" stroke="#f2d0a1" stroke-width="3.5"/>
+ <path d="M58 63c.2-12 13-24 26-33 12-8 21-11 27-6 9 7 7 28 1 40-7 15-19 21-35 18-12-2-19-8-19-19z" fill="#dcb891" stroke="#846c51" stroke-width="2.2"/>
+ <path d="M58 59c2-10 14-23 28-31 11-6 20-9 26-4 8 7 3 25-3 37-7 13-19 19-32 17-13-2-21-9-19-19z" fill="#fffbea" stroke="#a49173" stroke-width="2.1"/>
+ <path d="M72 58c1-6 7-12 14-15 7-2 13 1 14 7 2 8-4 17-12 19-9 2-16-3-16-11z" fill="#f4bf53" stroke="#c19341" stroke-width="2"/><path d="M78 55c2-3 5-5 9-6" fill="none" stroke="#ffda83" stroke-width="2.6"/>
+ </g>
+</symbol>
+<symbol id="a-bread" viewBox="0 0 144 92">
+ <ellipse cx="73" cy="82" rx="46" ry="4" fill="#e1cfa6"/>
+ <g stroke-linejoin="round" stroke-linecap="round" stroke-width="2.3">
+ <path d="M24 59c-3-16 14-36 36-44 18-7 41-6 53 7 12 13 7 31-8 42-16 12-52 16-71 10-7-3-10-8-10-15z" fill="#d59852" stroke="#84613e"/>
+ <g fill="#f2ca87" stroke="#a67748"><path d="M47 23c8 2 14 7 16 13-8-6-15-9-23-9zM64 17c9 2 16 8 17 15-5-6-12-10-21-12zM83 16c7 2 13 7 15 13-5-4-12-8-18-10z"/></g>
+ <path d="m70 53 1 18 14 10c10 1 24-5 33-13l-2-15 4-4c.9-5-4-10-11-12-13-5-30 .4-39 8-3 3-3 7 0 8z" fill="#c68c4d" stroke="#82613f"/>
+ <path d="M79 54c-4-4-3-8 2-11 11-6 26-7 36-1 6 4 6 8 .5 11l1 15c-6 6-19 9-32 11l-7-5z" fill="#f6deb1" stroke="#a27b4c"/>
+ <g stroke="#cfb588" stroke-width="2"><path d="m89 55 2 1m10-7 2 1m6 11 2-1m-18 7 2 1m7 1 2-1"/></g></g>
+</symbol>
+<symbol id="a-oil" viewBox="0 0 144 92">
+ <ellipse cx="74" cy="82" rx="37" ry="4" fill="#d8d7b0"/>
+ <g stroke-linecap="round" stroke-linejoin="round" stroke-width="2.1">
+ <path d="M56 13h17v12c0 5 15 9 15 20v27c0 5-3 8-8 8H49c-5 0-8-3-8-8V45c0-11 15-14 15-20z" fill="#ebeee0" stroke="#637257"/>
+ <path d="M45 46c12-3 23 3 39 0v25q0 5-6 5H51q-6 0-6-5z" fill="#dcc369" stroke="none"/>
+ <path d="M47 43c1-6 8-9 12-12m-12 20v15" fill="none" stroke="white" stroke-width="3"/>
+ <rect x="54" y="8" width="21" height="9" rx="2" fill="#aa855b" stroke="#675b47"/><path d="M59 10v5m5-5v5m5-5v5" stroke="#d9b586" stroke-width="1.3"/>
+ <path d="M51 51h28v16H51z" fill="#f5edd1" stroke="#aeab80" stroke-width="1.4"/><path d="M59 62c9 0 13-5 13-8-7 0-12 2-13 8z" fill="#89a36b" stroke="#5a7350" stroke-width="1.2"/>
+ <path d="M86 76c8-10 14-16 26-24m-13 10c0-9 5-13 9-15 2 7-1 12-9 15zm7-3c8-1 14 .4 17 4-6 5-13 4-17-4z" fill="#92ac76" stroke="#526b4f"/>
+ <ellipse cx="96" cy="72" rx="9" ry="6" transform="rotate(-30 96 72)" fill="#84975f" stroke="#53674b"/></g>
+</symbol>
+<symbol id="a-chicken" viewBox="0 0 144 92">
+ <ellipse cx="70" cy="82" rx="45" ry="4" fill="#dbcdb9"/>
+ <g stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4">
+ <path d="M81 43c8-3 17-11 24-19-2-5 0-10 5-11 4-1 7 2 8 5 4-1 8 1 8 5 1 6-4 10-9 8-7 4-13 13-19 21z" fill="#f8e9c9" stroke="#8b775a"/>
+ <path d="M29 45c4-13 19-22 33-21 12 0 18 7 27 8 8 0 13 6 12 13-.4 7-6 11-13 12-11 2-14 11-23 17-12 9-30 7-37-3-5-8-4-17 1-26z" fill="#cf9b79" stroke="#875f49"/>
+ <path d="M31 49c4-11 14-17 24-19m-22 30c5 9 14 11 23 7" fill="none" stroke="#e6b791" stroke-width="4"/>
+ <path d="m61 47 2 1m9-4 2 2m-15 8 2 1m17-6 2 1" stroke="#ae7959" stroke-width="2"/>
+ </g>
+</symbol>
+<symbol id="a-banana" viewBox="0 0 144 92">
+ <ellipse cx="71" cy="82" rx="48" ry="4" fill="#e1d3ae"/>
+ <g stroke-linecap="round" stroke-linejoin="round" stroke-width="2.3">
+ <path d="M24 46c11 19 26 22 45 16 22-6 34-22 37-42l8-5 6 6-5 6c-.6 25-15 46-39 53-25 8-47-2-54-24z" fill="#eec75e" stroke="#8b7544"/>
+ <path d="M23 44c12 14 29 18 46 12 18-7 31-19 35-36l6-4 5 5-5 9C106 49 95 61 76 67c-23 8-42 4-53-13z" fill="#f7db7d" stroke="#a68a4d"/>
+ <path d="M31 55c13 9 27 10 43 4m17 3c10-8 18-20 21-32" fill="none" stroke="#fff0b1" stroke-width="3"/>
+ <path d="m105 19 2-9 6-2 5 6-4 7z" fill="#b0a168" stroke="#786b49"/>
+ <path d="m19 43 5-1 3 7-5 4-4-5z" fill="#96805a" stroke="#746246"/></g>
+</symbol>
+<symbol id="a-nuts" viewBox="0 0 144 92">
+ <ellipse cx="72" cy="81" rx="46" ry="4" fill="#ddceb6"/>
+ <g stroke-linecap="round" stroke-linejoin="round" stroke-width="2.3">
+ <path d="M24 54c5-23 20-39 37-38 10 1 16 13 12 25-4 15-19 24-41 27z" fill="#c39463" stroke="#795b40"/><path d="M29 61c12-19 22-31 34-37M36 59c13-8 24-19 29-29" fill="none" stroke="#9c744d" stroke-width="2"/>
+ <path d="M61 62c4-12 20-22 43-23 7 5 12 13 9 21-5 16-28 23-48 15z" fill="#b9875a" stroke="#77593e"/><path d="M66 70c14-13 24-19 38-24m-24 22 21-12" fill="none" stroke="#d5aa7a" stroke-width="2.7"/>
+ <path d="M81 34c-3-8 1-18 8-23 8-4 16 1 18 7 5-1 10 2 10 7 0 9-11 16-21 17-8 1-13-1-15-8z" fill="#e0bc7e" stroke="#8a6b46"/><path d="M87 34c-2-6 1-11 6-14m5 15 5-5" fill="none" stroke="#ac8b59"/></g>
+</symbol>
+<symbol id="a-beef" viewBox="0 0 144 92">
+ <ellipse cx="72" cy="82" rx="48" ry="4" fill="#deccbc"/>
+ <g stroke-linecap="round" stroke-linejoin="round" stroke-width="2.3">
+ <path d="M23 52c1-16 18-26 37-31 18-4 37-6 49 1 11 8 15 22 10 34-4 10-16 18-31 18-12 0-18-2-25 3-10 6-24 4-33-4-6-6-8-13-7-21z" fill="#c77f70" stroke="#805e54"/>
+ <path d="M26 47c5-13 20-21 39-25 16-4 33-5 43 2 11 8 12 18 6 27-6 8-18 12-31 10-9-1-15 1-22 6-13 8-29 3-35-7-3-5-3-8 0-13z" fill="#edc1a8" stroke="#936e5b"/>
+ <path d="M34 46c4-9 18-17 32-20 15-3 28-4 37 1 10 5 12 14 6 21-5 6-16 10-27 8-11-2-19 2-26 7-8 4-18 2-23-6-2-4-2-6 1-11z" fill="#c78577" stroke="#b27767" stroke-width="1.4"/>
+ <path d="M48 51c11-1 16-9 30-10 9 0 15-6 18-10m-22 12 5 8m-23-3-6-9" fill="none" stroke="#e6b29e" stroke-width="2.3"/></g>
+</symbol>
+<symbol id="a-shrimp" viewBox="0 0 144 92">
+ <ellipse cx="73" cy="82" rx="43" ry="4" fill="#dfcfc0"/>
+ <g stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2">
+ <path d="M34 43c0-15 15-28 36-30 22-3 44 9 48 27 4 15-6 29-21 34-18 6-32-1-33-12 6 3 16 4 24 0 8-5 12-15 6-22-7-9-24-10-34-4-8 5-11 13-22 14z" fill="#dfa88b" stroke="#906f5a"/>
+ <path d="M39 41c-4-4-9-7-18-9 6 8 8 13 7 20 5-2 10-2 15-1l15-16z" fill="#eab89c" stroke="#906f5a"/>
+ <circle cx="40" cy="39" r="2" fill="#4b4940" stroke="none"/><path d="M34 40c-9-8-18-9-24-8m23 10c-11-4-17-2-21 2" fill="none" stroke="#a08269" stroke-width="1.8"/>
+ <path d="M58 18c6 3 10 7 12 13m6-17c6 4 9 10 9 17m9-13c5 5 7 12 5 19m12-6c.6 7-3 13-8 17m13 2c-4 7-10 10-15 11m3 10c-5 1-10 .2-14-3m-16 4c-3-2-5-5-6-8M49 50l-5 8m12-11-2 8m9-13-1 8" fill="none" stroke="#ba856b"/></g>
+</symbol>
+<symbol id="a-mushroom" viewBox="0 0 144 92">
+ <ellipse cx="73" cy="82" rx="45" ry="4" fill="#d9cfb9"/>
+ <g stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2">
+ <path d="M45 48c2 8 2 18-2 28-1 4 5 6 15 6 9-.1 16-3 13-7-6-9-8-19-7-28z" fill="#f1e4c9" stroke="#8e8069"/>
+ <path d="M19 49c2-19 20-36 38-36 17 0 34 14 37 31-1 7-23 11-43 11-16 0-28-1-32-6z" fill="#d6ba92" stroke="#8b765c"/>
+ <path d="M21 49q35 10 70-4c-17 18-56 18-70 4z" fill="#b9a183" stroke="#8b765c"/><path d="M30 38c6-11 15-17 24-19m-5 41-1 10" fill="none" stroke="#f2e1ba" stroke-width="3"/>
+ <path d="M86 59c2 6 1 13-1 18-1 4 5 5 11 4 8-.7 10-3 8-6-4-5-5-10-5-16z" fill="#f5e8cc" stroke="#91846d"/>
+ <path d="M72 59c2-13 13-23 26-22 13 1 23 11 25 21-2 6-41 11-51 1z" fill="#c9a780" stroke="#8b765c"/><path d="M74 60c13 5 31 3 46-1" fill="none" stroke="#9c886e"/></g>
+</symbol>
+<symbol id="a-drop" viewBox="0 0 88 68">
+ <g stroke-linecap="round" stroke-linejoin="round"><path d="M19 42l8-14h35l10 14-5 11H23z" fill="#dae8d4" stroke="#69816b" stroke-width="2"/><path d="M19 42h15l4 5h15l4-5h15v10l-4 4H23l-4-4z" fill="#abc7ac" stroke="#58775f" stroke-width="2.1"/><path d="M45 8v25m-8-8 8 8 8-8" fill="none" stroke="#4f7257" stroke-width="3.4"/><path d="M29 32h7m19 0h5" fill="none" stroke="#9bb39a" stroke-width="1.6"/></g>
+</symbol>
+</defs>
+</svg>
+
+<header class="topbar">
+ <div class="shell">
+  <div class="brand">
+   <span class="brand-mark"><svg class="icon" aria-hidden="true"><use href="#i-mark"/></svg></span>
+   <div class="brand-info">
+    <div class="brand-group">
+     <strong>Colegio Santa María</strong>
+     <span class="brand-detail">Departamento de Ciencias Naturales</span>
+    </div>
+    <div class="brand-group brand-course">
+     <strong>Biología 11°</strong>
+     <span class="brand-detail">Docente: Natalia Osorio</span>
+    </div>
+   </div>
+  </div>
+  <div class="student"><span class="avatar" aria-hidden="true">G</span>Guadalupe</div>
+ </div>
+</header>
+<main class="shell">
+ <header class="hero">
+  <div class="hero-copy"><h1>Mi laboratorio</h1><p>Exploro los alimentos y los rasgos familiares.</p></div>
+  <svg class="hero-art" aria-hidden="true" focusable="false" viewBox="0 0 354 144">
+   <g stroke-linecap="round" stroke-linejoin="round">
+    <path d="M7 128c24-21 40-33 69-34 28-1 30 8 55-6 39-22 38-52 76-63 45-13 74 0 90 31 9 17 21 29 48 36v44H7z" fill="#d3e6d2"/>
+    <g fill="none" stroke="#abc7ae" stroke-width="1.8"><path d="m13 72 14-10 13 7m-13-7-2-12m279-6 13-9 12 6"/><circle cx="11" cy="74" r="3"/><circle cx="27" cy="62" r="3"/><circle cx="24" cy="46" r="3"/><circle cx="43" cy="71" r="3"/><circle cx="303" cy="45" r="3"/><circle cx="318" cy="34" r="3"/><circle cx="333" cy="42" r="3"/></g>
+    <ellipse cx="177" cy="126" rx="137" ry="5" fill="#bed5bf"/>
+    <g stroke-width="2.1" stroke="#536d56">
+     <path d="m63 104 63-16 58 19-60 20z" fill="#c8a762"/><path d="m64 102 62-17 58 19-61 20z" fill="#f1d58c"/>
+     <path d="m65 101 61-16 57 17v6l-59 17-60-17z" fill="#ecd89a"/><path d="m65 100 61-17 57 17-60 18z" fill="#f3dfa6"/><path d="m125 119 56-16v4l-56 16z" fill="#fff4d2" stroke="none"/>
+     <path d="m69 90 56-17 54 16v10l-56 17-54-16z" fill="#87a9a0"/><path d="m69 89 56-17 54 16-57 19z" fill="#a9c6b8"/><path d="m124 108 52-17v6l-52 16z" fill="#f6f0d6" stroke="none"/>
+     <path d="M99 89c10 0 15-4 18-10 1 6-2 12-14 13m7-6 6-3" fill="#769e7a" stroke="#5d8066" stroke-width="1.3"/>
+    </g>
+    <g id="hero-flask" stroke="#45685a" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+     <path d="M178 29h22v37l25 43q5 10-6 11h-60q-11-1-6-11l25-43z" fill="#f3f6e8"/>
+     <path d="M169 85c8-3 13-1 20 1s16 2 23-1l13 25q3 8-6 8h-59q-8 0-5-7z" fill="#83b6a3" stroke="none"/>
+     <path d="M167 86c9-4 15-1 23 1s16 1 22-1" fill="none" stroke="#558977" stroke-width="1.7"/>
+     <rect x="175" y="23" width="28" height="7" rx="2.4" fill="#cddfcd"/>
+     <path d="M183 36v27m-7 10-9 16m32-49h-7m7 10h-5m4 11h-6" fill="none" stroke="#9fbaaa" stroke-width="1.6"/>
+     <g fill="#dcebd5" stroke="none"><circle cx="176" cy="100" r="3"/><circle cx="196" cy="108" r="2"/><circle cx="187" cy="92" r="1.8"/></g>
+    </g>
+    <g stroke="#536e53" stroke-width="2">
+     <path d="M257 118c-1-26 4-60 21-86" fill="none"/>
+     <path d="M260 87c-16-3-24-14-25-28 13 3 24 12 25 28z" fill="#91b39a"/>
+     <path d="M266 65c-14-6-17-18-15-32 12 6 17 18 15 32z" fill="#a6c3a1"/>
+     <path d="M273 45c-2-13 3-25 15-33 2 15-3 27-15 33z" fill="#7fa68c"/>
+     <path d="M265 73c8-16 20-22 34-21-6 14-17 21-34 21z" fill="#a9c7a2"/>
+     <path d="M258 99c9-13 21-17 35-14-6 11-19 16-35 14z" fill="#79a58b"/>
+    </g>
+    <g stroke="#597363" stroke-width="2">
+     <path d="m242 93 4 28c.4 3 4 4 15 4s14-1 15-4l4-28z" fill="#f4f5df"/><path d="m247 108 2 12c4 3 19 3 23 0l2-12z" fill="#b7d1be" stroke="none"/>
+     <ellipse cx="261" cy="93" rx="19" ry="3" fill="#d4e4d0"/><path d="m251 99 1 8" stroke="white" stroke-width="2.5"/>
+    </g>
+    <path d="M39 130h272" stroke="#a4bda9" stroke-width="1.5"/>
+   </g>
+  </svg>
+  <svg class="hero-vial" viewBox="147 19 84 107" aria-hidden="true" focusable="false"><use href="#hero-flask"/></svg>
+ </header>
+ <nav class="station-nav" aria-label="Estaciones del laboratorio">
+  <div class="tablist" role="tablist" aria-label="Elige una estación" id="station-tabs" tabindex="-1">
+   <button type="button" class="tab" id="tab-food" role="tab" aria-controls="panel-food" aria-selected="true" data-station="food"><svg class="icon" aria-hidden="true"><use href="#i-apple"/></svg>1. Alimentos</button>
+   <button type="button" class="tab" id="tab-family" role="tab" aria-controls="panel-family" aria-selected="false" tabindex="-1" data-station="family"><svg class="icon" aria-hidden="true"><use href="#i-tree"/></svg>2. Familias</button>
+  </div>
+ </nav>
+ <noscript>Activa JavaScript en el navegador para usar las dos estaciones.</noscript>
+ <div class="work-grid">
+  <aside class="side-panel" id="guide" aria-labelledby="steps-title">
+   <div class="side-title"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg><h2 id="steps-title">Mis pasos</h2></div>
+   <ol class="steps" id="step-list"></ol>
+  </aside>
+  <section class="panel" id="panel-food" role="tabpanel" aria-labelledby="tab-food"></section>
+  <section class="panel" id="panel-family" role="tabpanel" aria-labelledby="tab-family" hidden></section>
+  <section class="side-panel" id="notes" aria-labelledby="notes-heading">
+   <div class="note-heading"><div class="note-label"><svg class="icon" aria-hidden="true"><use href="#i-pencil"/></svg><h2 id="notes-heading">Mis notas</h2></div><span class="optional">Opcional</span></div>
+   <label class="visually-hidden" for="observation" id="notes-for">Mis observaciones sobre alimentos</label>
+   <textarea class="note-paper" id="observation" rows="3" spellcheck="true" placeholder="Escribe lo que observas…"></textarea>
+   <p class="storage-note" id="storage-note" hidden>Tu avance y tus notas se conservan mientras esta página esté abierta.</p>
+  </section>
+ </div>
+</main>
+<dialog id="repeat-dialog" aria-labelledby="repeat-title" aria-describedby="repeat-info">
+ <h2 id="repeat-title">¿Practicar esta estación otra vez?</h2>
+ <p id="repeat-info">Los ejercicios de esta estación volverán al inicio. Tus notas seguirán aquí.</p>
+ <div class="dialog-actions"><button type="button" class="secondary" id="keep-result" autofocus>Volver</button><button type="button" class="primary" id="repeat-station">Volver a practicar</button></div>
+</dialog>
+<div class="visually-hidden" id="announcements" aria-live="polite" aria-atomic="true"></div>
+<script>
+'use strict';
+
+(function iniciarLaboratorio(){
+  const grupos = {
+    carb: {nombre:"carbohidratos", funcion:"Me da energía", color:"#dcb65e"},
+    fat: {nombre:"lípidos", funcion:"Guarda energía", color:"#8ab89c"},
+    protein: {nombre:"proteínas", funcion:"Me ayuda a crecer y reparar mi cuerpo", color:"#85adc4"}
+  };
+  const bandejas = [
+    ["rice","avocado","egg"], ["bread","oil","chicken"],
+    ["banana","nuts","beef"], ["shrimp","mushroom"]
+  ];
+  const alimentos = {
+    rice: {
+      nombre:"Arroz", grupo:"carb", clave:"El arroz tiene mucho almidón.",
+      pistas:["Piensa en la energía que usas para caminar.","El almidón es un carbohidrato. Te da energía."],
+      explicacion:"El almidón del arroz te da energía para caminar y jugar."
+    },
+    avocado: {
+      nombre:"Aguacate", grupo:"fat", clave:"El aguacate es rico en grasas.",
+      pistas:["Piensa en la energía que guardas para después.","Las grasas son lípidos. Ayudan a guardar energía."],
+      explicacion:"Tu cuerpo usa las grasas del aguacate para guardar energía."
+    },
+    egg: {
+      nombre:"Huevo", grupo:"protein", clave:"La clara del huevo es rica en proteínas.",
+      pistas:["Piensa en lo que ayuda a tus músculos a crecer.","Las proteínas ayudan a tu cuerpo a crecer y repararse."],
+      explicacion:"Las proteínas del huevo ayudan a que tus músculos crezcan y se reparen."
+    },
+    bread: {
+      nombre:"Pan", grupo:"carb", clave:"El pan tiene mucho almidón.",
+      pistas:["Piensa en lo que necesitas para moverte.","El almidón es un carbohidrato. Te da energía."],
+      explicacion:"El almidón del pan te da energía para moverte."
+    },
+    oil: {
+      nombre:"Aceite de oliva", grupo:"fat", clave:"El aceite de oliva es una grasa líquida.",
+      pistas:["Piensa en la energía que usas más tarde.","Las grasas son lípidos. Ayudan a guardar energía."],
+      explicacion:"Tu cuerpo puede guardar la energía de las grasas del aceite de oliva."
+    },
+    chicken: {
+      nombre:"Pollo", grupo:"protein", clave:"El pollo es rico en proteínas.",
+      pistas:["Piensa en lo que ayuda a tu cuerpo a crecer.","Las proteínas ayudan a formar y reparar tus músculos."],
+      explicacion:"Tu cuerpo usa las proteínas del pollo para formar y reparar músculos."
+    },
+    banana: {
+      nombre:"Banano", grupo:"carb", clave:"El banano tiene azúcares.",
+      pistas:["Piensa en la energía que usas para bailar.","Los azúcares son carbohidratos. Te dan energía."],
+      explicacion:"Los azúcares del banano te dan energía para bailar o caminar."
+    },
+    nuts: {
+      nombre:"Almendras", grupo:"fat", clave:"Las almendras son ricas en grasas.",
+      pistas:["Piensa en la energía que guardas para otro momento.","Las grasas son lípidos. Ayudan a guardar energía."],
+      explicacion:"Las grasas de las almendras ayudan a tu cuerpo a guardar energía."
+    },
+    beef: {
+      nombre:"Carne magra", grupo:"protein", clave:"Esta carne tiene poca grasa y es rica en proteínas.",
+      pistas:["Piensa en lo que ayuda a tus músculos a crecer.","Las proteínas ayudan a reparar tus músculos."],
+      explicacion:"Las proteínas de la carne ayudan a que tus músculos crezcan y se reparen."
+    },
+    shrimp: {
+      nombre:"Camarón", grupo:"protein", desde:2, clave:"El camarón es rico en proteínas.",
+      pistas:["Piensa en lo que ayuda a tu cuerpo a crecer.","Las proteínas ayudan a formar y reparar tus músculos."],
+      explicacion:"Tu cuerpo usa las proteínas del camarón para formar y reparar músculos."
+    },
+    mushroom: {
+      nombre:"Champiñón", grupo:"carb", desde:2, clave:"El champiñón tiene un poco de azúcar. Piensa en ese azúcar.",
+      pistas:["Piensa en la energía que usas para moverte.","El azúcar es un carbohidrato. Te da energía."],
+      explicacion:"El azúcar del champiñón es un carbohidrato. Tu cuerpo lo usa para obtener energía."
+    }
+  };
+  const personas = {
+    ines: {nombre:"Inés", rol:"Mamá", pelo:"rizado", pecas:false, piel:"#c98f6d", cabello:"#62453c", ropa:"#91b8a3", fondo:"#eef3e6"},
+    mateo: {nombre:"Mateo", rol:"Papá", pelo:"liso", pecas:true, piel:"#e8b88f", cabello:"#51443d", ropa:"#9ab7cf", fondo:"#edf2f7"},
+    luna: {nombre:"Luna", rol:"Hija", pelo:"rizado", pecas:true, piel:"#dda784", cabello:"#644b41", ropa:"#d8b478", fondo:"#f8eedb"},
+    alba: {nombre:"Alba", rol:"Abuela", pelo:"liso", pecas:true, piel:"#dfb18f", cabello:"#7d7774", ropa:"#aca9c6", fondo:"#f1edf5"},
+    eva: {nombre:"Eva", rol:"Mamá", pelo:"rizado", pecas:false, piel:"#be866b", cabello:"#54453e", ropa:"#93b4bf", fondo:"#edf3f4"},
+    nico: {nombre:"Nico", rol:"Hijo", pelo:"rizado", pecas:true, piel:"#d6a17f", cabello:"#57463b", ropa:"#aaba7e", fondo:"#f0f2e2"},
+    ana: {nombre:"Ana", rol:"Mamá", pelo:"rizado", pecas:false, piel:"#c28f73", cabello:"#584037", ropa:"#85aeac", fondo:"#eaf2ed"},
+    luis: {nombre:"Luis", rol:"Papá", pelo:"liso", pecas:true, piel:"#e3b493", cabello:"#5a493b", ropa:"#a1b9d1", fondo:"#eaf0f5"},
+    sara: {nombre:"Sara", rol:"Hija", pelo:"rizado", pecas:true, piel:"#d49e7f", cabello:"#5e443a", ropa:"#c4a6be", fondo:"#f3edf4"},
+    leo: {nombre:"Leo", rol:"Hijo", pelo:"liso", pecas:true, piel:"#dbaa87", cabello:"#564539", ropa:"#dbbd7a", fondo:"#f7f0de"}
+  };
+  const familias = {
+    rios:{nombre:"Familia Ríos", integrantes:["ines","mateo","luna"], tipo:"padres", opciones:["ines","mateo","both"], ambos:"Los dos", relaciones:"Inés y Mateo son los padres de Luna."},
+    vega:{nombre:"Familia Vega", integrantes:["alba","eva","nico"], tipo:"generaciones", opciones:["alba","eva","both"], ambos:"Las dos", relaciones:"Alba es la mamá de Eva. Eva es la mamá de Nico."},
+    solis:{
+      nombre:"Familia Solís", integrantes:["ana","luis","sara","leo"], tipo:"padres",
+      opciones:["luis-sara","sara-leo","ana-leo"],
+      parejas:{"luis-sara":["luis","sara"], "sara-leo":["sara","leo"], "ana-leo":["ana","leo"]},
+      relaciones:"Ana y Luis son los padres de Sara y Leo."
+    }
+  };
+  const preguntas = [
+    {id:"rios-rizos", familia:"rios", titulo:"Ríos · Cabello", texto:"¿Quién tiene el cabello rizado como Luna?", correcta:"ines", pistas:["Observa el contorno del cabello de Luna.","Busca rizos en el retrato de Inés."], explicacion:"Luna y su mamá, Inés, tienen el cabello rizado."},
+    {id:"rios-pecas", familia:"rios", titulo:"Ríos · Pecas", texto:"¿Quién tiene pecas como Luna?", correcta:"mateo", pistas:["Mira los puntitos en las mejillas de Luna.","Compara sus mejillas con las de Mateo."], explicacion:"Luna y su papá, Mateo, tienen pecas en las mejillas."},
+    {id:"rios-ramas", familia:"rios", titulo:"Ríos · Ramas", texto:"¿Quiénes son los padres de Luna según el árbol?", correcta:"both", pistas:["Sigue la línea que sube desde Luna.","La línea se divide y llega a Inés y a Mateo."], explicacion:"Las ramas unen a Luna con su mamá y su papá. Comparte un rasgo distinto con cada uno."},
+    {id:"vega-pecas", familia:"vega", titulo:"Vega · Pecas", texto:"¿Quién tiene pecas como Nico?", correcta:"alba", pistas:["Mira los puntitos en las mejillas de Nico.","Compara sus mejillas con las de Alba."], explicacion:"Nico y su abuela, Alba, tienen pecas."},
+    {id:"vega-rizos", familia:"vega", titulo:"Vega · Cabello", texto:"¿Quién tiene el cabello rizado como Nico?", correcta:"eva", pistas:["Observa las ondas en el cabello de Nico.","Compara su cabello con los rizos de Eva."], explicacion:"Nico y su mamá, Eva, tienen el cabello rizado."},
+    {id:"vega-rama", familia:"vega", titulo:"Vega · Rama", texto:"¿Con quién conecta directamente la rama de Nico?", correcta:"eva", pistas:["Empieza en Nico y sigue una sola línea.","La primera línea que sale de Nico llega a Eva."], explicacion:"La rama une a Nico con su mamá, Eva. Para llegar a su abuela, Alba, se sigue una línea más."},
+    {id:"solis-hermanos", familia:"solis", titulo:"Solís · Hermanos", texto:"¿Quiénes son hermanos y tienen pecas?", correcta:"sara-leo", pistas:["Busca a los dos hijos en la fila de abajo.","Mira las mejillas de Sara y Leo. Los dos tienen pecas."], explicacion:"Sara y Leo tienen pecas. Son hermanos porque los dos son hijos de Ana y Luis."}
+  ];
+  const pasos = {
+    food:[["hand","Elige un alimento."],["eye","Lee la pista."],["flask","Elige cómo te ayuda."]],
+    family:[["tree","Mira el árbol familiar."],["eye","Compara los rasgos."],["hand","Toca tu respuesta."]]
+  };
+  const tonos = [
+    ["#fcf4de","#dfd0ac"],["#eaf2de","#c7d7b6"],["#f9eee3","#dfcdbb"]
+  ];
+  const claves = {food:bandejas.flat(), family:preguntas.map(p => p.id)};
+  const TOTAL_INTENTOS = 3;
+  const VERSION_SESION = 2;
+  const STORAGE_KEY = "aula-ciencias.guadalupe.laboratorio.v1";
+  const $ = id => document.getElementById(id);
+  const icono = (id, extra="") => `<svg class="icon ${extra}" aria-hidden="true" focusable="false"><use href="#i-${id}"></use></svg>`;
+  const dibujo = (id, clase="food-art", vista="0 0 144 92") => `<svg class="${clase}" viewBox="${vista}" aria-hidden="true" focusable="false"><use href="#a-${id}"></use></svg>`;
+  const nuevaEstacion = () => ({posicion:0, activo:null, registros:{}, resumen:false});
+  const nuevoRegistro = () => ({intentos:0, ultima:null, resultado:null});
+  const nuevaSesion = () => ({version:VERSION_SESION, estacion:"food", notas:{food:"",family:""}, food:nuevaEstacion(), family:nuevaEstacion()});
+  let almacenamientoDisponible = true;
+  let vistaAnterior = null;
+  let state = restaurar();
+  function datosDeEjercicio(estacion,id){
+    if(estacion === "food"){
+      const a = alimentos[id];
+      return {correcta:a.grupo, opciones:Object.keys(grupos), pistas:a.pistas, explicacion:a.explicacion};
+    }
+    const p = preguntas.find(q => q.id === id);
+    return {correcta:p.correcta, opciones:familias[p.familia].opciones, pistas:p.pistas, explicacion:p.explicacion};
+  }
+  function restaurar(){
+    const limpio = nuevaSesion();
+    let anterior;
+    try {
+      const leido = localStorage.getItem(STORAGE_KEY);
+      if(!leido) return limpio;
+      anterior = JSON.parse(leido);
+    } catch(error) {
+      if(!(error instanceof SyntaxError)) almacenamientoDisponible = false;
+      return limpio;
+    }
+    if(!anterior || ![1,VERSION_SESION].includes(anterior.version)) return limpio;
+    limpio.estacion = anterior.estacion === "family" ? "family" : "food";
+    for(const tipo of ["food","family"]){
+      if(typeof anterior.notas?.[tipo] === "string") limpio.notas[tipo] = anterior.notas[tipo];
+      const antes = anterior[tipo];
+      if(!antes || typeof antes !== "object") continue;
+      const actual = limpio[tipo];
+      const vigente = id => tipo !== "food" || (alimentos[id].desde || 1) <= anterior.version;
+      for(const id of claves[tipo]){
+        const r = antes.registros?.[id];
+        if(!r || !vigente(id) || !Number.isInteger(r.intentos) || r.intentos < 1 || r.intentos > TOTAL_INTENTOS) continue;
+        const ejercicio = datosDeEjercicio(tipo,id);
+        // Conserva los intentos si la última opción marcada dejó de estar en la mesa.
+        const retirada = anterior.version === 1 && r.ultima === "nucleic";
+        if(tipo === "food" && (retirada || r.ultima === null) && !r.resultado){
+          actual.registros[id] = {intentos:r.intentos, ultima:null, resultado:null};
+          continue;
+        }
+        if(!ejercicio.opciones.includes(r.ultima)) continue;
+        const acerto = r.ultima === ejercicio.correcta;
+        const guiado = r.resultado === "guiado" && r.intentos === TOTAL_INTENTOS;
+        actual.registros[id] = {intentos:r.intentos, ultima:r.ultima, resultado:acerto ? (guiado ? "guiado" : "resuelto") : null};
+      }
+      const gruposDeIds = tipo === "food" ? bandejas : claves.family.map(id => [id]);
+      const enCurso = gruposDeIds.findIndex(ids => ids.some(id => !actual.registros[id]?.resultado));
+      const maximo = gruposDeIds.length - 1;
+      const guardada = Number.isInteger(antes.posicion) ? Math.min(maximo,Math.max(0,antes.posicion)) : 0;
+      const incluyeActivo = tipo === "family" || bandejas[guardada].includes(antes.activo);
+      const esperandoContinuar = !antes.resumen && incluyeActivo && (enCurso < 0 || enCurso === guardada + 1) && gruposDeIds[guardada].every(id => actual.registros[id]?.resultado);
+      actual.posicion = esperandoContinuar ? guardada : (enCurso < 0 ? maximo : enCurso);
+      if(tipo === "food" && bandejas[actual.posicion].includes(antes.activo) && vigente(antes.activo)) actual.activo = antes.activo;
+      actual.resumen = enCurso < 0 && (antes.resumen === true || !esperandoContinuar);
+    }
+    return limpio;
+  }
+  function guardar(){
+    try {
+      localStorage.setItem(STORAGE_KEY,JSON.stringify(state));
+      almacenamientoDisponible = true;
+    } catch {
+      almacenamientoDisponible = false;
+    }
+    $("storage-note").hidden = almacenamientoDisponible;
+  }
+  function registro(tipo,id){return state[tipo].registros[id] || nuevoRegistro();}
+  function terminados(tipo){return claves[tipo].filter(id => registro(tipo,id).resultado).length;}
+  function idActual(tipo){
+    return tipo === "food" ? state.food.activo : preguntas[state.family.posicion].id;
+  }
+  function nombreOpcion(tipo,opcion){
+    if(tipo === "food"){
+      const grupo = grupos[opcion];
+      return `${grupo.funcion} (${grupo.nombre})`;
+    }
+    const familia = familias[preguntas[state.family.posicion].familia];
+    if(opcion === "both") return familia.ambos;
+    const pareja = familia.parejas?.[opcion];
+    return pareja ? pareja.map(id => personas[id].nombre).join(" y ") : personas[opcion].nombre;
+  }
+  function mensaje(tipo,id,r){
+    if(!r.intentos) return null;
+    const ejercicio = datosDeEjercicio(tipo,id);
+    if(r.resultado){
+      return {bien:true, titulo:"¡Es correcto!", detalle:ejercicio.explicacion};
+    }
+    const detalle = r.intentos === TOTAL_INTENTOS ?
+      `Ahora lo hacemos con ayuda. Toca «${nombreOpcion(tipo,ejercicio.correcta)}».` :
+      ejercicio.pistas[r.intentos-1];
+    return {bien:false, titulo:"¡Vuelve a intentarlo!", detalle};
+  }
+  function intentos(r){
+    const quedan = TOTAL_INTENTOS - r.intentos;
+    let texto = `${quedan} ${quedan === 1 ? "intento" : "intentos"}`;
+    if(r.resultado) texto = r.resultado === "guiado" ? "Completado con guía" : "Completado";
+    else if(!quedan) texto = "Paso con ayuda";
+    const marcas = Array.from({length:TOTAL_INTENTOS},(_,i) => `<i class="${i < quedan ? "" : "spent"}"></i>`).join("");
+    return `<span class="attempts">${r.resultado ? icono("checkring") : `<span class="attempt-dots" aria-hidden="true">${marcas}</span>`}<span>${texto}</span></span>`;
+  }
+  function encabezado(tipo){
+    const comida = tipo === "food";
+    const titulo = comida ? "Mesa de trabajo" : "Árbol familiar";
+    const n = terminados(tipo);
+    const total = claves[tipo].length;
+    const unidad = comida ? "alimentos" : "ejercicios";
+    return `<div class="work-head"><div class="work-title"><span class="work-symbol">${icono(comida ? "flask" : "tree")}</span><h2 id="titulo-${tipo}" tabindex="-1">${titulo}</h2></div><div class="progress-box"><span>${n} de ${total} ${unidad}</span><progress value="${n}" max="${total}" aria-label="${unidad} completados"></progress></div></div>`;
+  }
+  function vaso(opcion){
+    const color = grupos[opcion].color;
+    return `<svg class="beaker" viewBox="0 0 30 34" aria-hidden="true" focusable="false"><path d="M5.3 4.7h18.1l-1.2 2.6v19.2q0 2.6-2.6 2.6h-10q-2.6 0-2.6-2.6v-19z" fill="#f8fbf6"/><g clip-path="url(#cavidad-vaso)"><path class="liquid" d="M5 17.3c4.8-2.3 6.7 1.3 10.4.3 3.1-.8 4.8-1.6 8.6-.6v23H5z" fill="${color}"/></g><g fill="none" stroke="#496153" stroke-linecap="round" stroke-linejoin="round"><path d="M4.1 4.4h20.5l-2.4 3v19.1q0 2.9-2.7 2.9H9.7q-2.8 0-2.8-2.9V7.4z" stroke-width="1.6"/><path d="M17.7 10.8h4.4m-3.1 4h3.1m-4.4 4h4.4" stroke-width="1.1"/></g></svg>`;
+  }
+  function opcionHTML(tipo,id,opcion,r,habilitado){
+    const correcta = id ? datosDeEjercicio(tipo,id).correcta : null;
+    const guia = habilitado && !r.resultado && r.intentos === TOTAL_INTENTOS;
+    const esGuia = guia && opcion === correcta;
+    const bien = r.resultado && opcion === correcta;
+    const mal = !r.resultado && r.intentos > 0 && r.ultima === opcion;
+    const desactivado = !habilitado || r.resultado || (guia && !esGuia);
+    const clase = bien ? "is-right" : esGuia ? "is-guide" : mal ? "is-wrong" : "";
+    const esPareja = tipo === "family" && (opcion === "both" || familias[preguntas[state.family.posicion].familia].parejas?.[opcion]);
+    const figura = tipo === "food" ? vaso(opcion) : icono(esPareja ? "people" : "person");
+    const pista = esGuia ? `<span class="choice-cue">${icono("hand")}Toca aquí</span>` : bien ? `<span class="choice-cue">${icono("check")}Correcto</span>` : "";
+    const texto = tipo === "food"
+      ? `${grupos[opcion].funcion} <span class="molecule-name">(${grupos[opcion].nombre})</span>`
+      : nombreOpcion(tipo,opcion);
+    return `<button type="button" class="answer ${clase}" id="${tipo}-choice-${opcion}" data-action="answer" data-option="${opcion}" ${desactivado ? "disabled" : ""}>${figura}<span class="choice-text">${texto}${pista}</span></button>`;
+  }
+  function feedbackHTML(tipo,id,r){
+    const m = mensaje(tipo,id,r);
+    if(!m) return "";
+    const esFinal = terminados(tipo) === claves[tipo].length;
+    const siguiente = esFinal ? "Ver mi recorrido" : "Continuar";
+    return `<div class="feedback ${m.bien ? "good" : "retry"}"><div><strong class="feedback-title">${icono(m.bien ? "checkring" : "retry")}${m.titulo}</strong><p>${m.detalle}</p></div>${m.bien ? `<button id="continuar-${tipo}" type="button" class="primary" data-action="next">${siguiente}</button>` : ""}</div>`;
+  }
+  function tarjeta(id,indice){
+    const seleccionado = state.food.activo === id;
+    const completo = Boolean(registro("food",id).resultado);
+    const libre = !state.food.activo && !completo;
+    const estado = completo ? ", completado" : seleccionado ? ", en la mesa" : "";
+    const [fondo,borde] = tonos[indice];
+    return `<button id="card-${id}" type="button" class="food-card ${completo ? "finished" : seleccionado ? "in-use" : ""}" style="--card-bg:${fondo};--card-line:${borde}" aria-label="${alimentos[id].nombre}${estado}" draggable="${libre}" data-action="place" data-food="${id}" ${libre ? "" : "disabled"}><span class="corner">${icono(completo ? "checkring" : seleccionado ? "tray" : "grip")}</span>${dibujo(id)}<span>${alimentos[id].nombre}</span></button>`;
+  }
+  function pintarAlimentos(){
+    const activo = state.food.activo;
+    const lista = bandejas[state.food.posicion];
+    const r = registro("food",activo);
+    const a = alimentos[activo];
+    const mesa = a ?
+      `${dibujo(activo)}<div><p class="target-name">${icono("eye")}${a.nombre}</p><h3 tabindex="-1" id="pista-food">${a.clave}</h3></div>` :
+      `${dibujo("drop","drop-art","0 0 88 68")}<div><strong>Coloca un alimento aquí</strong><p>Arrastra su tarjeta o tócala.</p></div>`;
+    return `<h3 class="micro-heading">${icono("basket")}Bandeja de alimentos</h3><div class="food-tray">${lista.map(tarjeta).join("")}</div>
+      <div id="dropzone" class="landing ${a ? "occupied" : ""}" role="group" aria-label="Zona para colocar un alimento">${mesa}</div>
+      <div class="label-row"><h3 id="etiqueta-grupos" class="micro-heading">${icono("molecule")}Biomoléculas</h3>${intentos(r)}</div>
+      <p class="food-question" id="pregunta-funcion">${icono("hand")}¿Para qué le sirve este alimento a mi cuerpo?</p>
+      <div class="answers food-answers" role="group" aria-labelledby="pregunta-funcion" ${a ? 'aria-describedby="pista-food"' : ""}>${Object.keys(grupos).map(op => opcionHTML("food",activo,op,r,Boolean(a))).join("")}</div>
+      ${a ? feedbackHTML("food",activo,r) : ""}`;
+  }
+  function retrato(id){
+    const p = personas[id];
+    const rizado = p.pelo === "rizado";
+    const contorno = "#504f43";
+    const rizos = [[13,29,6],[15,22,6],[20,17,6],[27,14,6.5],[35,13.5,6.5],[43,16,6.5],[50,20,6],[54,27,6],[54.5,33,4.7]];
+    const frente = rizado ?
+      `<path d="M13 35q-1-22 20-23t21 23l-5-6-3 1-4-5-5 2-4-3-5 4-5-1-4 6z" fill="${p.cabello}"/><g fill="${p.cabello}" stroke="${p.cabello}" stroke-width="1">${rizos.map(([x,y,r]) => `<circle cx="${x}" cy="${y}" r="${r}"/>`).join("")}</g><g fill="none" stroke="#b29a84" opacity=".68" stroke-width="1.35"><path d="M14 25q-1-5 4-6m5 0q0-5 5-5m5 5q0-6 5-5m5 4q4-2 6 2m.5 6q5-1 5 4"/></g>` :
+      `<path d="M12 36c-2-17 5-27 20-27 15-1 25 9 23 27l-4-2-4-11q-4 7-15 7l3-5c-7 5-14 6-20 5l-1 7z" fill="${p.cabello}" stroke="${contorno}" stroke-width="1.35"/><path d="M18 23q7-9 18-10m3 2q8 1 12 9" stroke="#c5b2a1" opacity=".66" fill="none" stroke-width="1.45"/>`;
+    const pecas = p.pecas ? `<g fill="#8b4e35"><circle cx="21" cy="40" r="1.18"/><circle cx="24.6" cy="42" r="1"/><circle cx="24" cy="38" r=".85"/><circle cx="43" cy="39" r="1.1"/><circle cx="46.7" cy="41" r="1.05"/><circle cx="43" cy="43" r=".9"/></g>` : "";
+    return `<svg class="portrait" viewBox="0 0 68 74" aria-hidden="true" focusable="false"><rect x="0.5" y="2" width="67" height="70" rx="15" fill="${p.fondo}"/><g stroke-linecap="round" stroke-linejoin="round"><path d="M6 71c1-12 11-18 22-20h12c12 2 22 9 23 20" fill="${p.ropa}" stroke="${contorno}" stroke-width="1.5"/><path d="M27 48v7q7 8 14 0v-8" fill="${p.piel}" stroke="${contorno}" stroke-width="1.5"/><path d="M12 32c-5-2-5 8 2 9m40-9c6-2 6 8-1 9" fill="${p.piel}" stroke="${contorno}" stroke-width="1.25"/><path d="M13 30c0-12 9-19 21-19s21 8 21 20c0 15-8 24-21 24-12 0-21-10-21-25z" fill="${p.piel}" stroke="${contorno}" stroke-width="1.5"/>${frente}<g fill="#403d34"><ellipse cx="25" cy="34.5" rx="1.6" ry="1.85"/><ellipse cx="43" cy="34.5" rx="1.6" ry="1.85"/></g>${pecas}<path d="m33.8 36-.9 4.8 1.8.4m-5.3 4q4.4 3.5 9.2-.1" fill="none" stroke="#7e5342" stroke-width="1.5"/></g></svg>`;
+  }
+  function fichaPersona(id){
+    const p = personas[id];
+    return `<div class="person">${retrato(id)}<div class="person-text"><strong>${p.nombre} <span class="kin">· ${p.rol}</span></strong><p class="traits"><span>Cabello ${p.pelo}</span><span>${p.pecas ? "Con" : "Sin"} pecas</span></p></div></div>`;
+  }
+  function arbol(familia){
+    let dibujoArbol;
+    if(familia.tipo === "padres"){
+      const [madre,padre,...hijos] = familia.integrantes;
+      const fichasHijos = hijos.map(fichaPersona).join("");
+      const filaHijos = hijos.length === 1 ? `<div class="child">${fichasHijos}</div>` :
+        `<div class="branches sibling-fork" aria-hidden="true"></div><div class="siblings">${fichasHijos}</div>`;
+      dibujoArbol = `<div class="parents">${fichaPersona(madre)}${fichaPersona(padre)}</div><div class="branches" aria-hidden="true"></div>${filaHijos}`;
+    }else{
+      const generaciones = familia.integrantes.map(fichaPersona).join('<span class="gen-link" aria-hidden="true"></span>');
+      dibujoArbol = `<div class="generations">${generaciones}</div>`;
+    }
+    return `<figure class="tree"><figcaption>${icono("tree")}${familia.nombre}</figcaption><div class="tree-chart">${dibujoArbol}</div><p class="tree-key">${icono("branch")}${familia.relaciones}</p></figure>`;
+  }
+  function pintarFamilia(){
+    const p = preguntas[state.family.posicion];
+    const f = familias[p.familia];
+    const r = registro("family",p.id);
+    return `${arbol(f)}<div class="family-task"><h3 class="family-question" tabindex="-1" id="pregunta-family">${icono(p.id.includes("rama") ? "branch" : "eye")}${p.texto}</h3>${intentos(r)}</div>
+      <div role="group" class="answers family-answers${f.parejas ? " pair-answers" : ""}" aria-labelledby="pregunta-family">${f.opciones.map(op => opcionHTML("family",p.id,op,r,true)).join("")}</div>
+      ${feedbackHTML("family",p.id,r)}`;
+  }
+  function resumenHTML(tipo){
+    const esComida = tipo === "food";
+    const otra = esComida ? "family" : "food";
+    const recorrido = claves[tipo].map(id => {
+      const r = registro(tipo,id);
+      const nombre = esComida ? alimentos[id].nombre : preguntas.find(p => p.id === id).titulo;
+      const resultado = `${r.intentos} ${r.intentos === 1 ? "intento" : "intentos"}${r.resultado === "guiado" ? " + guía final" : ""}`;
+      return `<li><span>${nombre}</span><span>${resultado}</span></li>`;
+    }).join("");
+    const ambas = ["food","family"].every(t => terminados(t) === claves[t].length);
+    return `<div class="summary"><span class="summary-marker">${icono("sprout")}</span><h3 id="resumen-${tipo}" tabindex="-1">${ambas ? "¡Completaste las dos estaciones, Guadalupe!" : "¡Estación completa, Guadalupe!"}</h3>
+      <p>${esComida ? "Exploraste 11 alimentos. El arroz te da energía. Las grasas del aguacate ayudan a guardarla. Las proteínas del pollo te ayudan a crecer." : "Comparaste tres familias. Los retratos muestran rasgos compartidos y las ramas muestran el parentesco."}</p>
+      <div class="summary-actions"><button type="button" class="primary" data-action="other" data-other="${otra}">${icono(esComida ? "tree" : "apple")}${esComida ? "Ir a familias" : "Ir a alimentos"}</button><button type="button" id="open-repeat" class="secondary" data-action="repeat">${icono("retry")}Practicar otra vez</button></div>
+      <details class="record"><summary>Ver mis intentos</summary><ul>${recorrido}</ul></details></div>`;
+  }
+  function enfocar(id){
+    const el = $(id);
+    if(!el) return;
+    el.focus({preventScroll:true});
+    const rect = el.getBoundingClientRect();
+    if(rect.top < 2 || rect.bottom > window.innerHeight - 2) el.scrollIntoView({block:"nearest",inline:"nearest"});
+  }
+  function avisar(texto){$("announcements").textContent = texto;}
+  function renderizar(foco){
+    const tipo = state.estacion;
+    const cambio = vistaAnterior !== tipo;
+    for(const t of ["food","family"]){
+      const actual = t === tipo;
+      const tab = $(`tab-${t}`);
+      tab.setAttribute("aria-selected",String(actual));
+      tab.tabIndex = actual ? 0 : -1;
+      const panel = $(`panel-${t}`);
+      panel.hidden = !actual;
+      if(!actual) panel.replaceChildren();
+    }
+    if(cambio){
+      $("step-list").innerHTML = pasos[tipo].map(([figura,paso],i) => `<li class="step"><span class="step-picto">${icono(figura)}</span><div><span class="step-number">Paso ${i+1}</span><p>${paso}</p></div></li>`).join("");
+      $("notes-for").textContent = `Mis observaciones sobre ${tipo === "food" ? "alimentos" : "familias"}`;
+      $("observation").value = state.notas[tipo];
+      vistaAnterior = tipo;
+    }
+    const contenido = state[tipo].resumen ? resumenHTML(tipo) : tipo === "food" ? pintarAlimentos() : pintarFamilia();
+    $(`panel-${tipo}`).innerHTML = encabezado(tipo) + contenido;
+    $("storage-note").hidden = almacenamientoDisponible;
+    if(foco) enfocar(foco);
+  }
+  function cambiarEstacion(tipo,foco){
+    if(!["food","family"].includes(tipo)) return;
+    state.estacion = tipo;
+    guardar();
+    renderizar(foco);
+    avisar(tipo === "food" ? "Estación de alimentos." : "Estación de familias.");
+  }
+  function puedeColocar(id){
+    const s = state.food;
+    return state.estacion === "food" && !s.resumen && !s.activo && bandejas[s.posicion].includes(id) && !registro("food",id).resultado;
+  }
+  function colocar(id){
+    if(!puedeColocar(id)) return;
+    state.food.activo = id;
+    guardar();
+    renderizar("pista-food");
+    avisar(`${alimentos[id].nombre} en la mesa. Elige cómo te ayuda.`);
+  }
+  function animarVaso(opcion){
+    if(window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
+    const liquido = $(`food-choice-${opcion}`)?.querySelector(".liquid");
+    if(liquido?.animate) liquido.animate([{transform:"translateY(1px)"},{transform:"translateY(-3px)"}],{duration:290,easing:"ease-out"});
+  }
+  function responder(opcion){
+    const tipo = state.estacion;
+    const id = idActual(tipo);
+    if(!id || state[tipo].resumen) return;
+    const datos = datosDeEjercicio(tipo,id);
+    const r = registro(tipo,id);
+    if(r.resultado || !datos.opciones.includes(opcion)) return;
+    const conGuia = r.intentos === TOTAL_INTENTOS;
+    const acierto = opcion === datos.correcta;
+    if(conGuia && !acierto) return;
+    if(!conGuia) r.intentos++;
+    r.ultima = opcion;
+    if(acierto) r.resultado = conGuia ? "guiado" : "resuelto";
+    state[tipo].registros[id] = r;
+    guardar();
+    const guiar = !acierto && r.intentos === TOTAL_INTENTOS;
+    renderizar(acierto ? `continuar-${tipo}` : `${tipo}-choice-${guiar ? datos.correcta : opcion}`);
+    const m = mensaje(tipo,id,r);
+    const quedan = TOTAL_INTENTOS-r.intentos;
+    const resto = !acierto && quedan > 0 ? ` ${quedan === 1 ? "Queda 1 intento" : `Quedan ${quedan} intentos`}.` : "";
+    avisar(`${m.titulo} ${m.detalle}${resto}`);
+    if(tipo === "food" && acierto) animarVaso(opcion);
+  }
+  function avanzar(){
+    const tipo = state.estacion;
+    const s = state[tipo];
+    if(!registro(tipo,idActual(tipo)).resultado || s.resumen) return;
+    if(terminados(tipo) === claves[tipo].length){
+      s.resumen = true;
+      guardar();
+      renderizar(`resumen-${tipo}`);
+      avisar("¡Estación completa, Guadalupe!");
+      return;
+    }
+    if(tipo === "family"){
+      s.posicion++;
+      guardar();
+      renderizar("pregunta-family");
+      avisar(`${familias[preguntas[s.posicion].familia].nombre}. Ejercicio ${s.posicion+1} de ${claves.family.length}.`);
+      return;
+    }
+    s.activo = null;
+    if(bandejas[s.posicion].every(id => registro("food",id).resultado)) s.posicion++;
+    guardar();
+    const siguiente = bandejas[s.posicion].find(id => !registro("food",id).resultado);
+    renderizar(`card-${siguiente}`);
+    avisar("Toca o arrastra un alimento de la bandeja.");
+  }
+  const dialogo = $("repeat-dialog");
+  function practicar(){
+    const tipo = state.estacion;
+    state[tipo] = nuevaEstacion();
+    guardar();
+    renderizar(tipo === "food" ? "card-rice" : "pregunta-family");
+    avisar("La estación está lista para practicar otra vez.");
+  }
+  function mostrarConfirmacion(){
+    if(typeof dialogo.showModal === "function") dialogo.showModal();
+    else if(window.confirm(`${$("repeat-title").textContent} ${$("repeat-info").textContent}`)) practicar();
+  }
+  $("keep-result").addEventListener("click",() => dialogo.close());
+  $("repeat-station").addEventListener("click",() => {dialogo.close(); practicar();});
+  $("observation").addEventListener("input",e => {state.notas[state.estacion] = e.target.value; guardar();});
+  $("station-tabs").addEventListener("click",e => {
+    const tab = e.target.closest("[data-station]");
+    if(tab && state.estacion !== tab.dataset.station) cambiarEstacion(tab.dataset.station);
+  });
+  $("station-tabs").addEventListener("keydown",e => {
+    if(!e.target.matches("[role=tab]")) return;
+    const teclas = ["ArrowLeft","ArrowRight","Home","End"];
+    if(!teclas.includes(e.key)) return;
+    e.preventDefault();
+    const destino = e.key === "Home" ? "food" : e.key === "End" ? "family" : state.estacion === "food" ? "family" : "food";
+    cambiarEstacion(destino,`tab-${destino}`);
+  });
+  const area = document.querySelector(".work-grid");
+  let bloquearClic = {id:null,hasta:0};
+  area.addEventListener("click",e => {
+    const boton = e.target.closest("button[data-action]");
+    if(!boton || boton.disabled) return;
+    switch(boton.dataset.action){
+      case "place":
+        if(!(bloquearClic.id === boton.dataset.food && performance.now() < bloquearClic.hasta)) colocar(boton.dataset.food);
+        break;
+      case "answer": if(e.detail < 2) responder(boton.dataset.option); break;
+      case "next": avanzar(); break;
+      case "other": cambiarEstacion(boton.dataset.other,`tab-${boton.dataset.other}`); break;
+      case "repeat": mostrarConfirmacion(); break;
+    }
+  });
+  area.addEventListener("keydown",e => {
+    if(e.repeat && (e.key === "Enter" || e.key === " ") && e.target.closest("button")) e.preventDefault();
+  });
+  let arrastre = null;
+  let gesto = null;
+  const limpiarZona = () => $("dropzone")?.classList.remove("is-over");
+  area.addEventListener("dragstart",e => {
+    const tarjeta = e.target.closest(".food-card");
+    if(!tarjeta || !puedeColocar(tarjeta.dataset.food) || !e.dataTransfer) return;
+    if(gesto && gesto.tarjeta === tarjeta){e.preventDefault(); return;}
+    arrastre = tarjeta.dataset.food;
+    e.dataTransfer.effectAllowed = "move";
+    e.dataTransfer.setData("text/plain",arrastre);
+  });
+  function aceptarArrastre(e){
+    const zona = e.target.closest("#dropzone");
+    if(!zona || !puedeColocar(arrastre)) return;
+    e.preventDefault();
+    if(e.dataTransfer) e.dataTransfer.dropEffect = "move";
+    zona.classList.add("is-over");
+  }
+  area.addEventListener("dragenter",aceptarArrastre);
+  area.addEventListener("dragover",aceptarArrastre);
+  area.addEventListener("dragleave",e => {
+    const zona = e.target.closest("#dropzone");
+    if(zona && (!(e.relatedTarget instanceof Node) || !zona.contains(e.relatedTarget))) limpiarZona();
+  });
+  area.addEventListener("drop",e => {
+    if(!e.target.closest("#dropzone")) return;
+    e.preventDefault();
+    const id = e.dataTransfer?.getData("text/plain");
+    limpiarZona();
+    if(id && id === arrastre) colocar(id);
+    arrastre = null;
+  });
+  area.addEventListener("dragend",() => {arrastre = null; limpiarZona();});
+  // El mismo gesto sirve con ratón, lápiz o dedo. HTML5 cubre el arrastre nativo.
+  function sobreZona(x,y){return Boolean(document.elementFromPoint(x,y)?.closest("#dropzone"));}
+  function soltarGesto(){
+    if(!gesto) return;
+    gesto.fantasma?.remove();
+    const anterior = gesto;
+    gesto = null;
+    if(anterior.tarjeta.hasPointerCapture(anterior.puntero)) anterior.tarjeta.releasePointerCapture(anterior.puntero);
+    limpiarZona();
+  }
+  area.addEventListener("pointerdown",e => {
+    const tarjeta = e.target.closest(".food-card");
+    if(e.button !== 0 || !e.isPrimary || gesto || !tarjeta?.setPointerCapture || !puedeColocar(tarjeta.dataset.food)) return;
+    if(e.pointerType === "mouse"){
+      e.preventDefault();
+      tarjeta.focus({preventScroll:true});
+    }
+    gesto = {tarjeta, id:tarjeta.dataset.food, puntero:e.pointerId, x:e.clientX, y:e.clientY, fantasma:null};
+    tarjeta.setPointerCapture(e.pointerId);
+  });
+  area.addEventListener("pointermove",e => {
+    if(!gesto || e.pointerId !== gesto.puntero) return;
+    if(!gesto.fantasma){
+      if(Math.hypot(e.clientX-gesto.x,e.clientY-gesto.y) < 9) return;
+      const fantasma = document.createElement("div");
+      fantasma.className = "drag-preview";
+      fantasma.setAttribute("aria-hidden","true");
+      fantasma.innerHTML = dibujo(gesto.id);
+      document.body.append(fantasma);
+      gesto.fantasma = fantasma;
+    }
+    gesto.fantasma.style.left = `${e.clientX}px`;
+    gesto.fantasma.style.top = `${e.clientY}px`;
+    $("dropzone")?.classList.toggle("is-over",sobreZona(e.clientX,e.clientY));
+  });
+  area.addEventListener("pointerup",e => {
+    if(!gesto || e.pointerId !== gesto.puntero) return;
+    const {id,fantasma} = gesto;
+    const seMovio = Boolean(fantasma) || Math.hypot(e.clientX-gesto.x,e.clientY-gesto.y) >= 9;
+    const depositado = seMovio && sobreZona(e.clientX,e.clientY);
+    if(seMovio) bloquearClic = {id,hasta:performance.now()+450};
+    soltarGesto();
+    if(depositado) colocar(id);
+  });
+  for(const nombre of ["pointercancel","lostpointercapture"]){
+    area.addEventListener(nombre,e => {if(gesto && gesto.puntero === e.pointerId) soltarGesto();});
+  }
+  document.addEventListener("keydown",e => {
+    if(e.key === "Escape" && gesto){
+      bloquearClic = {id:gesto.id,hasta:performance.now()+450};
+      soltarGesto();
+    }
+  });
+  renderizar();
+})();
+</script>
+</body>
+</html>
