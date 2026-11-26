@@ -6,7 +6,19 @@
 <meta name="description" content="Menú de laboratorios interactivos del Departamento de Ciencias Naturales del Colegio Santa María.">
 <style>
 *{box-sizing:border-box}body{margin:0;background:#fafaf5;color:#203d32;font:1.05rem/1.5 'Segoe UI',Arial,sans-serif}a{color:inherit}a:focus-visible{outline:3px solid #126c93;outline-offset:5px}.wrap{max-width:1152px;width:calc(100% - 64px);margin:auto}header{border-bottom:1px solid #d2dcd3;background:#fff}header .wrap{min-height:84px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{display:flex;align-items:center;gap:13px}.mark{width:46px;height:46px;background:#e6efdf;border-radius:14px;padding:9px;stroke:#2a5842;stroke-width:1.65;fill:none}.brand strong,.brand span{display:block}.brand strong{font-size:1.12rem}.brand span,.teacher{font-size:.94rem;color:#4f665b}main{padding:32px 0 56px}.hero{display:grid;grid-template-columns:1.13fr 1fr;align-items:center;background:#234b3f;color:#fcfff5;border-radius:24px;overflow:hidden;padding:46px 50px;gap:28px}.hero h1{font-size:clamp(2.5rem,5.3vw,4.7rem);line-height:1.02;letter-spacing:-.052em;margin:0;font-weight:680}.hero p{font-size:1.13rem;margin:18px 0 0;color:#e3efdf}.scene{background:#e3ecda;border-radius:100px 100px 19px 19px;padding:22px 12px 5px;align-self:center}.hero-art{width:100%;display:block}.collection{margin-top:36px}.collection h2{font-size:1.65rem;letter-spacing:-.032em;margin:0 0 18px}.catalog{display:grid;gap:18px}.lab{display:grid;grid-template-columns:minmax(190px,30%) 1fr;align-items:stretch;border:1px solid #cbd9cc;background:white;border-radius:19px;overflow:hidden}.preview{background:#e6eee0;background-image:radial-gradient(#becebc .8px,transparent .9px);background-size:13px 13px;display:grid;place-items:center;min-height:185px}.preview svg{width:90%;max-width:260px;height:auto}.details{padding:24px 30px}.course{margin:0;color:#496853;font-weight:650;font-size:.93rem}.details h3{margin:5px 0;font-size:1.55rem;line-height:1.22;letter-spacing:-.03em}.description{margin:8px 0 17px;color:#41594b}.open{display:inline-block;background:#26503e;color:white;border-radius:9px;padding:10px 18px;min-height:44px;text-decoration:none;font-weight:650}.open:hover{background:#17392c}.skip{position:absolute;left:8px;top:-100px;padding:8px;background:white}.skip:focus{top:8px}
-@media(max-width:720px){.wrap{width:calc(100% - 32px)}.hero{padding:30px 25px;gap:16px}.details{padding:20px}.teacher{max-width:110px;text-align:right}.hero h1{font-size:2.65rem}}
+@media (min-width:721px) and (max-width:1100px){
+  .wrap{width:calc(100% - 48px)}
+  .hero{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);padding:32px;gap:22px}
+  .details{padding:22px 24px}
+}
+@media (min-width:721px) and (max-height:820px){
+  header .wrap{min-height:68px}
+  main{padding-top:20px}
+  .hero{padding-block:24px}
+  .scene{max-width:375px;width:100%;justify-self:end}
+  .collection{margin-top:24px}
+}
+@media(max-width:720px){.wrap{width:calc(100% - 32px)}.hero{padding:30px 25px;gap:16px}.details{padding:20px}.teacher{max-width:110px;text-align:right}.hero h1{font-size:clamp(2.15rem,7vw,2.65rem)}}
 @media(max-width:540px){header .wrap{flex-wrap:wrap;padding:13px 0;gap:4px}.teacher{max-width:none;margin-left:59px}.hero{grid-template-columns:1fr;padding:25px}.scene{max-width:260px;width:100%;justify-self:center;padding-top:10px}.hero p{margin-top:12px}.lab{grid-template-columns:1fr}.preview{min-height:100px}.preview svg{width:170px}main{padding-top:18px}.collection{margin-top:24px}}
 </style>
 </head><body>
