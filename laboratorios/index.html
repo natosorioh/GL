@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="es-CO">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Laboratorios de ciencias · Colegio Santa María</title>
+<meta name="description" content="Menú de laboratorios interactivos del Departamento de Ciencias Naturales del Colegio Santa María.">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#fafaf5;color:#203d32;font:1.05rem/1.5 'Segoe UI',Arial,sans-serif}a{color:inherit}a:focus-visible{outline:3px solid #126c93;outline-offset:5px}.wrap{max-width:1152px;width:calc(100% - 64px);margin:auto}header{border-bottom:1px solid #d2dcd3;background:#fff}header .wrap{min-height:84px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{display:flex;align-items:center;gap:13px}.mark{width:46px;height:46px;background:#e6efdf;border-radius:14px;padding:9px;stroke:#2a5842;stroke-width:1.65;fill:none}.brand strong,.brand span{display:block}.brand strong{font-size:1.12rem}.brand span,.teacher{font-size:.94rem;color:#4f665b}main{padding:32px 0 56px}.hero{display:grid;grid-template-columns:1.13fr 1fr;align-items:center;background:#234b3f;color:#fcfff5;border-radius:24px;overflow:hidden;padding:46px 50px;gap:28px}.hero h1{font-size:clamp(2.5rem,5.3vw,4.7rem);line-height:1.02;letter-spacing:-.052em;margin:0;font-weight:680}.hero p{font-size:1.13rem;margin:18px 0 0;color:#e3efdf}.scene{background:#e3ecda;border-radius:100px 100px 19px 19px;padding:22px 12px 5px;align-self:center}.hero-art{width:100%;display:block}.collection{margin-top:36px}.collection h2{font-size:1.65rem;letter-spacing:-.032em;margin:0 0 18px}.catalog{display:grid;gap:18px}.lab{display:grid;grid-template-columns:minmax(190px,30%) 1fr;align-items:stretch;border:1px solid #cbd9cc;background:white;border-radius:19px;overflow:hidden}.preview{background:#e6eee0;background-image:radial-gradient(#becebc .8px,transparent .9px);background-size:13px 13px;display:grid;place-items:center;min-height:185px}.preview svg{width:90%;max-width:260px;height:auto}.details{padding:24px 30px}.course{margin:0;color:#496853;font-weight:650;font-size:.93rem}.details h3{margin:5px 0;font-size:1.55rem;line-height:1.22;letter-spacing:-.03em}.description{margin:8px 0 17px;color:#41594b}.open{display:inline-block;background:#26503e;color:white;border-radius:9px;padding:10px 18px;min-height:44px;text-decoration:none;font-weight:650}.open:hover{background:#17392c}.skip{position:absolute;left:8px;top:-100px;padding:8px;background:white}.skip:focus{top:8px}
+@media(max-width:720px){.wrap{width:calc(100% - 32px)}.hero{padding:30px 25px;gap:16px}.details{padding:20px}.teacher{max-width:110px;text-align:right}.hero h1{font-size:2.65rem}}
+@media(max-width:540px){header .wrap{flex-wrap:wrap;padding:13px 0;gap:4px}.teacher{max-width:none;margin-left:59px}.hero{grid-template-columns:1fr;padding:25px}.scene{max-width:260px;width:100%;justify-self:center;padding-top:10px}.hero p{margin-top:12px}.lab{grid-template-columns:1fr}.preview{min-height:100px}.preview svg{width:170px}main{padding-top:18px}.collection{margin-top:24px}}
+</style>
+</head><body>
+<a class="skip" href="#catalogo">Saltar a los laboratorios</a>
+<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="0" height="0" style="position:absolute"><defs><symbol id="i-mark" viewBox="0 0 28 28"><path d="M3 8.5c4-1 7 .4 11 3 3.7-2.6 7.2-4 11-3v13c-3.8-.7-7.4.5-11 3-4-2.5-7.2-3.7-11-3zM14 12v12"/><path d="M12.8 8.7C11 4.5 14.6 2.6 19.2 2.4c-.5 4.7-2.6 7.1-6.4 6.3zm.7-.9 2.4-2.3"/></symbol><symbol id="a-avocado" viewBox="0 0 144 92">
+ <ellipse cx="72" cy="82" rx="44" ry="4" fill="#c8d7b7"/>
+ <g stroke-linecap="round" stroke-linejoin="round">
+ <path d="M33 69c-11-16 1-31 12-43 7-7 9-16 17-17 9-2 17 5 19 18 3 16 2 28-6 39-10 14-31 17-42 3z" fill="#71915e" stroke="#405a3c" stroke-width="2.4"/>
+ <path d="M37 58c-2-12 7-20 14-31m7-9 4-3" fill="none" stroke="#abc28b" stroke-width="3"/>
+ <path d="M54 66c-6-14 4-27 17-36 11-7 15-17 23-18 10-1 16 6 16 19 0 15 7 23 3 36-5 16-31 22-47 14-7-4-10-8-12-15z" fill="#658a4b" stroke="#385135" stroke-width="2.5"/>
+ <path d="M59 64c-4-12 5-22 15-30 12-9 15-18 22-18 8 0 10 7 10 18-.2 13 7 21 3 32-5 13-25 18-40 11-5-3-9-7-10-13z" fill="#dce593" stroke="#9db664" stroke-width="2"/>
+ <path d="M73 69c-8-6-7-17 1-25 8-7 17-7 23 0 7 9 4 20-3 25-6 5-15 5-21 0z" fill="#b57c49" stroke="#765337" stroke-width="2.1"/>
+ <path d="M75 54c.7-4 4-8 9-9" fill="none" stroke="#dfac77" stroke-width="3"/>
+ </g>
+</symbol><symbol id="a-rice" viewBox="0 0 144 92">
+ <ellipse cx="72" cy="82" rx="43" ry="4" fill="#dfd1b1"/>
+ <g stroke-linejoin="round" stroke-linecap="round" stroke-width="2.3">
+ <path d="M25 44c0-5 3-9 9-10 0-6 6-10 12-9 3-7 10-11 17-8 5-7 14-7 20-2 7-1 13 3 16 8 8-1 14 4 15 11 6 1 10 5 10 11l-49 12z" fill="#fffaf0" stroke="#a39373"/>
+ <g fill="none" stroke="#c6b594" stroke-width="1.8"><path d="m41 34 5-2m9-7 6 2m9-7 5 2m10-1 4 4m9 4 4 3m-48 2 5 1m8-5 5 3m9-4 5 1m11 8 4 2m-61 0 4-1m21 0 4 2m12-3 4 2"/></g>
+ <path d="M25 44q47 15 97 0c-4 20-17 31-35 35H60C42 75 29 64 25 44z" fill="#99c3c3" stroke="#3c5d5c"/>
+ <path d="M28 45q47 11 91 0" fill="none" stroke="#385e5b"/><path d="M34 51c5 13 16 20 29 23" fill="none" stroke="#d7e7d9" stroke-width="4"/><path d="M59 77h29l-2 4H62z" fill="#77a5a6" stroke="#3c5d5c"/>
+ </g>
+</symbol><symbol id="a-egg" viewBox="0 0 144 92">
+ <ellipse cx="72" cy="82" rx="42" ry="4" fill="#ddcdba"/>
+ <g stroke-linejoin="round" stroke-linecap="round">
+ <path d="M32 57c-4-18 6-43 16-48 13-7 30 16 33 35 3 17-5 30-21 33-13 3-24-5-28-20z" fill="#dca676" stroke="#86674e" stroke-width="2.4"/>
+ <path d="M38 43c2-12 6-20 12-24" fill="none" stroke="#f2d0a1" stroke-width="3.5"/>
+ <path d="M58 63c.2-12 13-24 26-33 12-8 21-11 27-6 9 7 7 28 1 40-7 15-19 21-35 18-12-2-19-8-19-19z" fill="#dcb891" stroke="#846c51" stroke-width="2.2"/>
+ <path d="M58 59c2-10 14-23 28-31 11-6 20-9 26-4 8 7 3 25-3 37-7 13-19 19-32 17-13-2-21-9-19-19z" fill="#fffbea" stroke="#a49173" stroke-width="2.1"/>
+ <path d="M72 58c1-6 7-12 14-15 7-2 13 1 14 7 2 8-4 17-12 19-9 2-16-3-16-11z" fill="#f4bf53" stroke="#c19341" stroke-width="2"/><path d="M78 55c2-3 5-5 9-6" fill="none" stroke="#ffda83" stroke-width="2.6"/>
+ </g>
+</symbol></defs></svg>
+<header><div class="wrap"><div class="brand"><svg class="mark" aria-hidden="true"><use href="#i-mark"/></svg><div><strong>Colegio Santa María</strong><span>Departamento de Ciencias Naturales</span></div></div><span class="teacher">Docente: Natalia Osorio</span></div></header>
+<main class="wrap"><section class="hero" aria-labelledby="titulo"><div><h1 id="titulo">Laboratorios de ciencias</h1><p>Elige un laboratorio para empezar.</p></div><div class="scene" aria-hidden="true"><svg class="hero-art" aria-hidden="true" focusable="false" viewBox="0 0 354 144">
+   <g stroke-linecap="round" stroke-linejoin="round">
+    <path d="M7 128c24-21 40-33 69-34 28-1 30 8 55-6 39-22 38-52 76-63 45-13 74 0 90 31 9 17 21 29 48 36v44H7z" fill="#d3e6d2"/>
+    <g fill="none" stroke="#abc7ae" stroke-width="1.8"><path d="m13 72 14-10 13 7m-13-7-2-12m279-6 13-9 12 6"/><circle cx="11" cy="74" r="3"/><circle cx="27" cy="62" r="3"/><circle cx="24" cy="46" r="3"/><circle cx="43" cy="71" r="3"/><circle cx="303" cy="45" r="3"/><circle cx="318" cy="34" r="3"/><circle cx="333" cy="42" r="3"/></g>
+    <ellipse cx="177" cy="126" rx="137" ry="5" fill="#bed5bf"/>
+    <g stroke-width="2.1" stroke="#536d56">
+     <path d="m63 104 63-16 58 19-60 20z" fill="#c8a762"/><path d="m64 102 62-17 58 19-61 20z" fill="#f1d58c"/>
+     <path d="m65 101 61-16 57 17v6l-59 17-60-17z" fill="#ecd89a"/><path d="m65 100 61-17 57 17-60 18z" fill="#f3dfa6"/><path d="m125 119 56-16v4l-56 16z" fill="#fff4d2" stroke="none"/>
+     <path d="m69 90 56-17 54 16v10l-56 17-54-16z" fill="#87a9a0"/><path d="m69 89 56-17 54 16-57 19z" fill="#a9c6b8"/><path d="m124 108 52-17v6l-52 16z" fill="#f6f0d6" stroke="none"/>
+     <path d="M99 89c10 0 15-4 18-10 1 6-2 12-14 13m7-6 6-3" fill="#769e7a" stroke="#5d8066" stroke-width="1.3"/>
+    </g>
+    <g id="hero-flask" stroke="#45685a" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+     <path d="M178 29h22v37l25 43q5 10-6 11h-60q-11-1-6-11l25-43z" fill="#f3f6e8"/>
+     <path d="M169 85c8-3 13-1 20 1s16 2 23-1l13 25q3 8-6 8h-59q-8 0-5-7z" fill="#83b6a3" stroke="none"/>
+     <path d="M167 86c9-4 15-1 23 1s16 1 22-1" fill="none" stroke="#558977" stroke-width="1.7"/>
+     <rect x="175" y="23" width="28" height="7" rx="2.4" fill="#cddfcd"/>
+     <path d="M183 36v27m-7 10-9 16m32-49h-7m7 10h-5m4 11h-6" fill="none" stroke="#9fbaaa" stroke-width="1.6"/>
+     <g fill="#dcebd5" stroke="none"><circle cx="176" cy="100" r="3"/><circle cx="196" cy="108" r="2"/><circle cx="187" cy="92" r="1.8"/></g>
+    </g>
+    <g stroke="#536e53" stroke-width="2">
+     <path d="M257 118c-1-26 4-60 21-86" fill="none"/>
+     <path d="M260 87c-16-3-24-14-25-28 13 3 24 12 25 28z" fill="#91b39a"/>
+     <path d="M266 65c-14-6-17-18-15-32 12 6 17 18 15 32z" fill="#a6c3a1"/>
+     <path d="M273 45c-2-13 3-25 15-33 2 15-3 27-15 33z" fill="#7fa68c"/>
+     <path d="M265 73c8-16 20-22 34-21-6 14-17 21-34 21z" fill="#a9c7a2"/>
+     <path d="M258 99c9-13 21-17 35-14-6 11-19 16-35 14z" fill="#79a58b"/>
+    </g>
+    <g stroke="#597363" stroke-width="2">
+     <path d="m242 93 4 28c.4 3 4 4 15 4s14-1 15-4l4-28z" fill="#f4f5df"/><path d="m247 108 2 12c4 3 19 3 23 0l2-12z" fill="#b7d1be" stroke="none"/>
+     <ellipse cx="261" cy="93" rx="19" ry="3" fill="#d4e4d0"/><path d="m251 99 1 8" stroke="white" stroke-width="2.5"/>
+    </g>
+    <path d="M39 130h272" stroke="#a4bda9" stroke-width="1.5"/>
+   </g>
+  </svg></div></section>
+<section class="collection" id="catalogo" aria-labelledby="lista"><h2 id="lista">Laboratorios disponibles</h2><div class="catalog">
+<!-- Para añadir otro laboratorio, duplica el artículo y actualiza su texto y enlace. -->
+<article class="lab"><div class="preview" aria-hidden="true"><svg viewBox="0 0 265 147"><ellipse cx="132" cy="120" rx="112" ry="7" fill="#c8d9c4"/><use href="#a-rice" x="12" y="26" width="140" height="90"/><use href="#a-avocado" x="104" y="22" width="150" height="96"/><use href="#a-egg" x="82" y="70" width="103" height="65"/></svg></div><div class="details"><p class="course">Biología · Grado 11</p><h3>Laboratorio de Guadalupe</h3><p class="description">Explora cómo los alimentos ayudan a tu cuerpo y compara los rasgos de tres familias en sus árboles familiares.</p><a class="open" href="../" aria-label="Abrir el laboratorio de Guadalupe">Abrir laboratorio</a></div></article>
+</div></section></main></body></html>

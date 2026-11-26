@@ -247,6 +247,7 @@ noscript{display:block;margin:1rem auto;padding:1rem;background:#fff1dc;border:1
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 @media(forced-colors:active){.tab[aria-selected="true"],.answer.is-right,.answer.is-guide,.answer.is-wrong{border:3px solid Highlight}.landing{border:2px dashed CanvasText}.branches::before,.branches::after{border-color:CanvasText}.gen-link{background:CanvasText}.attempt-dots i{border:1px solid CanvasText}}
+#catalog-link{margin-top:20px}#catalog-link a{display:inline-block;padding:10px 0;color:var(--forest);font-weight:650}
 </style>
 </head>
 <body>
@@ -459,6 +460,7 @@ noscript{display:block;margin:1rem auto;padding:1rem;background:#fff1dc;border:1
    <p class="storage-note" id="storage-note" hidden>Tu avance y tus notas se conservan mientras esta página esté abierta.</p>
   </section>
  </div>
+<nav aria-label="Menú de laboratorios" id="catalog-link" hidden><a href="./laboratorios/">Volver al menú de laboratorios</a></nav>
 </main>
 <dialog id="repeat-dialog" aria-labelledby="repeat-title" aria-describedby="repeat-info">
  <h2 id="repeat-title">¿Practicar esta estación otra vez?</h2>
@@ -1027,6 +1029,7 @@ noscript{display:block;margin:1rem auto;padding:1rem;background:#fff1dc;border:1
       soltarGesto();
     }
   });
+  document.getElementById("catalog-link").hidden = !["https:", "http:"].includes(location.protocol);
   renderizar();
 })();
 </script>
